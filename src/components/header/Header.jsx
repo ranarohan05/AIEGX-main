@@ -23,7 +23,7 @@ import {
   Sparkles,
   Target
 } from 'lucide-react';
-import { SOLUTIONS_CATEGORIES } from '../../data/solutionsData';
+import { NAVBAR_SOLUTIONS_CATEGORIES } from '../../data/solutionsData';
 import { navigateTo } from '../../utils/navigation';
 
 const mobileProductCategories = [
@@ -570,7 +570,7 @@ export default function Header() {
                   {/* Expandable Solutions Categories */}
                   {mobileSolutionsOpen && (
                     <div className="mt-2 ml-1 mr-1 flex flex-col space-y-1.5 pl-2 border-l-2 border-[#089EC2]/30 dark:border-[#2DD4F0]/30 animate-in fade-in duration-150">
-                      {SOLUTIONS_CATEGORIES.map((cat) => {
+                      {NAVBAR_SOLUTIONS_CATEGORIES.map((cat) => {
                         const isCatOpen = mobileSolutionsCategoryOpen === cat.id;
                         const CatIcon = cat.icon;
                         return (

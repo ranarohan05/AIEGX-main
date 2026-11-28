@@ -65,6 +65,10 @@ export const SOLUTIONS_CATEGORIES = [
   },
 ];
 
+export const NAVBAR_SOLUTIONS_CATEGORIES = SOLUTIONS_CATEGORIES.filter(
+  (category) => category.id !== 'industrial-vision'
+);
+
 export const SOLUTIONS_MAP = {
   // ── CATEGORY 1: Vehicle & Mobility Solutions ──
   'driver-monitoring-system': {

@@ -7,7 +7,7 @@ import {
   Factory,
   Bot
 } from 'lucide-react';
-import { SOLUTIONS_CATEGORIES } from '../../data/solutionsData';
+import { NAVBAR_SOLUTIONS_CATEGORIES } from '../../data/solutionsData';
 
 export default function SolutionsMegaMenu({ isOpen, onClose, onMouseEnter, onMouseLeave }) {
   const [selectedCategory, setSelectedCategory] = useState('vehicle-mobility');
@@ -43,7 +43,7 @@ export default function SolutionsMegaMenu({ isOpen, onClose, onMouseEnter, onMou
   if (!isOpen) return null;
 
   const currentCategory =
-    SOLUTIONS_CATEGORIES.find((c) => c.id === selectedCategory) || SOLUTIONS_CATEGORIES[0];
+    NAVBAR_SOLUTIONS_CATEGORIES.find((c) => c.id === selectedCategory) || NAVBAR_SOLUTIONS_CATEGORIES[0];
 
   const handleLinkClick = (href, e) => {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -138,7 +138,7 @@ export default function SolutionsMegaMenu({ isOpen, onClose, onMouseEnter, onMou
 
               {/* Categories Navigation Cards */}
               <nav className="space-y-2" aria-label="Solutions Categories">
-                {SOLUTIONS_CATEGORIES.map((cat) => {
+                {NAVBAR_SOLUTIONS_CATEGORIES.map((cat) => {
                   const isSelected = selectedCategory === cat.id;
                   const Icon = cat.icon;
                   return (
