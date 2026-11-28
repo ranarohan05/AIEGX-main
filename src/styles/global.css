@@ -1,0 +1,1251 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+
+  :root,
+  [data-theme="dark"],
+  html.dark {
+    --page-bg: #0D1733;
+    --surface-bg: #17264A;
+    --surface-secondary: #101936;
+    --text-primary: #F8FAFC;
+    --text-secondary: #AAB6D0;
+    --border-color: #24355A;
+    --accent-color: #2DD4F0;
+    --logo-wordmark-color: #F8FAFC;
+
+    --color-bg-primary: #0D1733;
+    --color-bg-surface: #17264A;
+    --color-accent-blue: #3285FF;
+    --color-accent-cyan: #2DD4F0;
+    --color-text-primary: #F8FAFC;
+    --color-text-secondary: #AAB6D0;
+    --color-border: #24355A;
+    --header-bg: #0D1733;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"],
+  html.light {
+    --page-bg: #F5F8FC;
+    --surface-bg: #FFFFFF;
+    --surface-secondary: #EDF2F7;
+    --text-primary: #14213D;
+    --text-secondary: #52627C;
+    --border-color: #DBE4F0;
+    --accent-color: #089EC2;
+    --logo-wordmark-color: #14213D;
+
+    --color-bg-primary: #F5F8FC;
+    --color-bg-surface: #FFFFFF;
+    --color-accent-blue: #2563EB;
+    --color-accent-cyan: #089EC2;
+    --color-text-primary: #14213D;
+    --color-text-secondary: #52627C;
+    --color-border: #DBE4F0;
+    --header-bg: #FFFFFF;
+    color-scheme: light;
+  }
+
+  html {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    position: relative;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    max-width: 100%;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
+  }
+}
+
+.platform-subtitle {
+  color: #1672E8 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  line-height: 1.35 !important;
+  margin-top: 2px !important;
+  margin-bottom: 8px !important;
+}
+
+html.dark .platform-subtitle {
+  color: #2DD4F0 !important;
+}
+
+.aiegx-wordmark {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--logo-wordmark-color);
+}
+
+/* Custom Futuristic Glows and Glassmorphism */
+.glass-panel {
+  background: rgba(23, 38, 77, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-subtle {
+  background: rgba(16, 25, 54, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(66, 217, 245, 0.4);
+  box-shadow: 0 16px 36px -12px rgba(52, 120, 246, 0.35), 0 0 20px rgba(66, 217, 245, 0.15);
+}
+
+.glow-electric {
+  box-shadow: 0 0 25px rgba(52, 120, 246, 0.35);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 25px rgba(66, 217, 245, 0.35);
+}
+
+/* ==========================================================================
+   GLOBAL SECTION CONTAINER
+   Clean layout container that centers content and provides consistent
+   responsive margins, without outer boxed borders, radius, or backgrounds.
+   ========================================================================== */
+.section-container {
+  width: calc(100% - 24px);
+  max-width: 1720px;
+  min-width: 0;
+  margin-inline: auto;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 360px) {
+  .section-container {
+    width: calc(100% - 16px);
+  }
+}
+
+[data-theme="dark"] .section-container,
+html.dark .section-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    width: calc(100% - 40px);
+    padding: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    width: calc(100% - 64px);
+    padding: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-container {
+    padding: 0;
+  }
+}
+
+.text-gradient-electric {
+  background: linear-gradient(135deg, #F5F7FC 0%, #3478F6 50%, #42D9F5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #42D9F5 0%, #3478F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(135deg, #FFFFFF 0%, #90B8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Background Cyber Grid */
+.cyber-grid-bg {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.cyber-dots-bg {
+  background-image: radial-gradient(rgba(66, 217, 245, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Floating Animations */
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101936;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #17264D;
+  border-radius: 4px;
+  border: 1px solid rgba(66, 217, 245, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3478F6;
+}
+
+/* ==========================================================================
+   LIGHT MODE STYLING SPECIFICATIONS
+   Icy blue, pale surfaces, crisp typography, and vivid blue/cyan accents
+   ========================================================================== */
+
+html.light body {
+  background-color: #F4F8FD;
+  color: #0F172A;
+}
+
+/* Convert Dark Navy Backgrounds to Soft Icy Blue & White */
+html.light .bg-\[\#101936\],
+html.light [class*="bg-[#101936]"] {
+  background-color: #F4F8FD !important;
+}
+
+html.light .bg-\[\#17264D\],
+html.light [class*="bg-[#17264D]"] {
+  background-color: #FFFFFF !important;
+}
+
+html.light [class*="bg-[#0b1226]"],
+html.light [class*="bg-[#0a1024]"],
+html.light [class*="bg-[#0e1630]"],
+html.light [class*="bg-[#122047]"],
+html.light [class*="bg-[#0B132B]"] {
+  background-color: #EDF3FB !important;
+}
+
+/* Cards & Surfaces with translucent dark classes */
+html.light .bg-\[\#17264D\]\/80,
+html.light .bg-\[\#17264D\]\/70,
+html.light .bg-\[\#17264D\]\/60,
+html.light .bg-\[\#17264D\]\/50,
+html.light .bg-\[\#17264D\]\/40 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.light .bg-\[\#101936\]\/80,
+html.light .bg-\[\#101936\]\/90,
+html.light .bg-\[\#101936\]\/95,
+html.light .bg-\[\#101936\]\/98 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* Card Gradients (e.g. bg-gradient-to-b from-[#17264D]/80 to-[#101936]/90) */
+html.light [class*="from-[#17264D]"][class*="to-[#101936]"],
+html.light [class*="from-[#17264D]"][class*="to-[#17264D]"],
+html.light [class*="from-[#17264D]/80"][class*="to-[#101936]/90"],
+html.light [class*="from-[#17264D]/90"][class*="to-[#101936]"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFD 100%) !important;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.05), 0 4px 6px -2px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Glass Panels in Light Mode */
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 232, 246, 0.95) !important;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.07), 0 4px 8px -2px rgba(15, 23, 42, 0.03) !important;
+}
+
+html.light .glass-panel-subtle {
+  background: rgba(248, 251, 255, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 235, 248, 0.9) !important;
+}
+
+html.light .glass-card-hover:hover {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 16px 36px -12px rgba(37, 99, 235, 0.18), 0 0 20px rgba(2, 132, 199, 0.1) !important;
+}
+
+/* Headings & Text Colors in Light Mode */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6 {
+  color: #0A1528 !important;
+}
+
+html.light p {
+  color: #4A5D78 !important;
+}
+
+/* Allow inline style color overrides on <p> elements (e.g. card subtitles) */
+html.light p[style*='color'] {
+  color: revert !important;
+}
+
+/* Primary text on surfaces */
+html.light .text-white {
+  color: #0F172A !important;
+}
+
+/* Retain white text inside gradient CTA buttons, badges, chips */
+html.light .bg-gradient-to-r .text-white,
+html.light [class*="bg-gradient-to-r"] .text-white,
+html.light a[class*="bg-gradient-to-r"],
+html.light a[class*="bg-gradient-to-r"] *,
+html.light button[class*="bg-gradient-to-r"],
+html.light button[class*="bg-gradient-to-r"] *,
+html.light .badge,
+html.light [class*="bg-emerald-"] *,
+html.light [class*="bg-blue-600"] *,
+html.light [class*="bg-purple-500"] *,
+html.light .image-concept-pill,
+html.light .image-concept-pill * {
+  color: #FFFFFF !important;
+}
+
+html.light .text-\[\#F5F7FC\] {
+  color: #0F172A !important;
+}
+
+/* Muted secondary texts */
+html.light .text-\[\#F5F7FC\]\/70,
+html.light .text-white\/70,
+html.light .text-white\/80,
+html.light .text-white\/60,
+html.light .text-white\/50,
+html.light .text-white\/40,
+html.light .text-slate-400,
+html.light .text-slate-300,
+html.light .text-gray-400 {
+  color: #526682 !important;
+}
+
+/* Borders in Light Mode */
+html.light .border-white\/5,
+html.light .border-white\/8,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/25,
+html.light .border-white\/30,
+html.light .border-white\/40 {
+  border-color: #DCE6F3 !important;
+}
+
+/* Accent Gradients in Light Mode */
+html.light .text-gradient-electric {
+  background: linear-gradient(135deg, #0A1528 0%, #1D4ED8 50%, #0284C7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.light .text-gradient-cyan {
+  background: linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.light .text-gradient-silver {
+  background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* ==========================================================================
+   NAVBAR / HEADER WITH 3PX CYAN-TO-BLUE GRADIENT BOTTOM BORDER
+   - Clean navbar docked to viewport top spanning full width
+   - No top, left, or right borders; border-radius removed
+   - Single clean 3px gradient bottom border:
+     Cyan (#22D3EE) on left transitioning to Blue (#3B82F6) on right
+   - Solid background: var(--header-bg) (#FFFFFF in light mode, #0D1733 in dark mode)
+   ========================================================================== */
+.site-header,
+.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  background-color: var(--header-bg) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  z-index: 60 !important;
+}
+
+:root {
+  --navbar-height: 86px;
+}
+
+/* Mega Menu Dropdown Container - anchored directly below navbar with 6px gap */
+.mega-menu-dropdown-wrapper {
+  position: fixed !important;
+  top: calc(var(--navbar-height, 86px) + 6px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-inline: auto !important;
+  width: calc(100% - 24px) !important;
+  max-width: 1360px !important;
+  z-index: 50 !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Invisible hover bridge spanning between navbar bottom and mega menu dropdown card */
+.mega-menu-dropdown-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 50;
+}
+
+@media (min-width: 640px) {
+  .mega-menu-dropdown-wrapper {
+    width: calc(100% - 36px) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mega-menu-dropdown-wrapper {
+    width: calc(100% - 48px) !important;
+    max-width: 1360px !important;
+  }
+}
+
+.mega-menu-dropdown-card {
+  max-height: calc(100vh - var(--navbar-height, 86px) - 20px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.site-header::after,
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #22D3EE, #3B82F6);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Desktop navigation links: White default button styling with click-only cyan-blue active state */
+header nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Default state: white background, dark navy text, subtle light-blue border */
+header nav .nav-link,
+header nav .nav-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #FFFFFF !important;
+  color: #0D1733 !important;
+  border: 1px solid #DCE6F3 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+  outline: none;
+  font-weight: 500;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+header nav .nav-link::before,
+header nav .nav-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #0AA6C6, #3285FF);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+header nav .nav-link svg,
+header nav .nav-button svg {
+  stroke: currentColor;
+  transition: stroke 0.25s ease, transform 200ms ease;
+}
+
+/* Hover state: gradient bg, white text */
+header nav .nav-link:not(.nav-button--active):not(.active):hover,
+header nav .nav-button:not(.nav-button--active):not(.active):hover {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 16px rgba(50, 133, 255, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+header nav .nav-link:not(.nav-button--active):hover::before,
+header nav .nav-button:not(.nav-button--active):hover::before {
+  opacity: 1;
+}
+
+/* In dark mode: dark sleek background, light crisp text, matching border */
+html.dark header nav .nav-link,
+html.dark header nav .nav-button {
+  background-color: #17264A !important;
+  color: #F8FAFC !important;
+  border-color: #24355A !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+html.dark header nav .nav-link:not(.nav-button--active):not(.active):hover,
+html.dark header nav .nav-button:not(.nav-button--active):not(.active):hover {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 16px rgba(45, 212, 240, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+html.dark header nav .nav-link:not(.nav-button--active):hover::before,
+html.dark header nav .nav-button:not(.nav-button--active):hover::before {
+  opacity: 1;
+}
+
+/* Active state: show gradient via ::before, same as hover */
+header nav .nav-link.nav-button--active::before,
+header nav .nav-button.nav-button--active::before {
+  opacity: 1 !important;
+}
+
+/* Selected state: same gradient as hover — #0AA6C6 to #3285FF, white text */
+header nav .nav-link.nav-button--active,
+header nav .nav-button.nav-button--active,
+html.light header nav .nav-link.nav-button--active,
+html.dark header nav .nav-link.nav-button--active {
+  background: linear-gradient(to right, #0AA6C6, #3285FF) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border: 1px solid transparent !important;
+  box-shadow: 0 4px 16px rgba(50, 133, 255, 0.35) !important;
+}
+
+header nav .nav-link.nav-button--active:hover,
+header nav .nav-button.nav-button--active:hover,
+html.dark header nav .nav-link.nav-button--active:hover {
+  background: linear-gradient(to right, #0AA6C6, #3285FF) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 20px rgba(50, 133, 255, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+/* Keyboard-focus indicator for accessibility */
+header nav .nav-link:focus-visible,
+header nav .nav-button:focus-visible {
+  outline: 2px solid #089EC2 !important;
+  outline-offset: 2px !important;
+}
+
+html.dark header nav .nav-link:focus-visible,
+html.dark header nav .nav-button:focus-visible {
+  outline: 2px solid #2DD4F0 !important;
+  outline-offset: 2px !important;
+}
+
+/* Dropdown Mega Menus & Dialogs */
+.mega-menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+html.light .mega-menu-scroll {
+  scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+}
+
+.mega-menu-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mega-menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mega-menu-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+
+html.light .mega-menu-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.2);
+}
+
+.mega-menu-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(66, 217, 245, 0.6);
+}
+
+html.light .mega-menu-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(2, 132, 199, 0.6);
+}
+
+html.light [role="dialog"] .bg-\[\#121c3d\],
+html.light [role="dialog"] [class*="bg-[#121c3d]"] {
+  background-color: #F8FAFD !important;
+}
+
+html.light [role="dialog"] .bg-\[\#0e1630\],
+html.light [role="dialog"] [class*="bg-[#0e1630]"] {
+  background-color: #F1F6FC !important;
+}
+
+/* Modals (Datasheets, Consultation Request, Video modals) */
+html.light .fixed.inset-0 .bg-\[\#17264D\],
+html.light .fixed.inset-0 .bg-\[\#101936\] {
+  background-color: #FFFFFF !important;
+  border-color: #DCE6F3 !important;
+  color: #0F172A !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Cyber Grid & Dots in Light Mode */
+html.light .cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px) !important;
+}
+
+html.light .cyber-dots-bg {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px) !important;
+}
+
+/* Brand & Product Page Hero Banners in Light Mode */
+html.light section[class*="bg-gradient-to-b from-[#0e1630]"] {
+  background: linear-gradient(180deg, #EBF3FD 0%, #F5F9FE 50%, #EDF4FD 100%) !important;
+}
+
+/* Developer Terminal Window in Light Mode */
+html.light #developers .bg-\[\#0a1024\] {
+  background-color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.light #developers .bg-\[\#0a1024\] * {
+  /* Keep high contrast coding syntax highlighting crisp */
+}
+
+/* Footer in Light Mode */
+html.light footer {
+  background-color: #EEF4FB !important;
+  border-color: #DCE6F3 !important;
+  color: #1E293B !important;
+}
+
+html.light footer input {
+  background-color: #FFFFFF !important;
+  border-color: #DCE6F3 !important;
+  color: #0F172A !important;
+}
+
+html.light footer input::placeholder {
+  color: #94A3B8 !important;
+}
+
+html.light footer a {
+  color: #506385 !important;
+}
+
+html.light footer a:hover {
+  color: #2563EB !important;
+}
+
+/* Scrollbars in Light Mode */
+html.light ::-webkit-scrollbar-track {
+  background: #EEF4FB;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-color: #E2E8F0;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* ==========================================================================
+   GLOBAL SECTION HEADING CONTAINER GRADIENT BANNER
+   - Soft, continuous white-to-light-ice-blue gradient background matching reference
+   - Clean, uniform 1px rounded border all around (no bottom cut-off)
+   - Left-aligned eyebrow, dual-tone bold heading (dark navy + vibrant blue span), and readable description
+   - Futuristic subtle flowing waves and luminous nodes on the right
+   ========================================================================== */
+.section-heading-container,
+.hardware-platforms-heading-container {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.25rem !important;
+  /* 20px clean gap to cards below */
+  background: linear-gradient(90deg,
+      #F8FAFD 0%,
+      #F1F6FD 30%,
+      #E5F0FC 65%,
+      #CCE4FC 100%) !important;
+  border: 1px solid #DCE6F3 !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 4px 20px rgba(50, 133, 255, 0.06) !important;
+}
+
+@media (max-width: 639px) {
+
+  .section-heading-container,
+  .hardware-platforms-heading-container {
+    margin-bottom: 1rem !important;
+    /* 16px clean gap on mobile */
+    border-radius: 0.875rem !important;
+  }
+}
+
+/* Remove intrusive 3px bottom bar to match clean uniform card border in reference */
+.section-heading-container::after,
+.hardware-platforms-heading-container::after {
+  display: none !important;
+}
+
+html.dark .section-heading-container,
+html.dark .hardware-platforms-heading-container {
+  background: linear-gradient(90deg,
+      #0E172E 0%,
+      #101B37 35%,
+      #13254E 70%,
+      #163268 100%) !important;
+  border-color: #24355A !important;
+  box-shadow: 0 4px 20px rgba(45, 212, 240, 0.08) !important;
+}
+
+.section-heading-container>*:not(.section-heading-graphic) {
+  position: relative;
+  z-index: 1;
+}
+
+html.dark .section-heading-container h1,
+html.dark .section-heading-container h2,
+html.dark .section-heading-container h3,
+html.dark .hardware-platforms-heading-container h2 {
+  color: #F8FAFC !important;
+}
+
+/* Dual-tone blue span styling inside section heading */
+.section-heading-container h1 span,
+.section-heading-container h2 span,
+.section-heading-container h3 span,
+.hardware-platforms-heading-container h2 span {
+  color: #1672E8 !important;
+  background: linear-gradient(90deg, #0284C7 0%, #3285FF 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline !important;
+}
+
+html.dark .section-heading-container h1 span,
+html.dark .section-heading-container h2 span,
+html.dark .section-heading-container h3 span,
+html.dark .hardware-platforms-heading-container h2 span {
+  color: #2DD4F0 !important;
+  background: linear-gradient(90deg, #2DD4F0 0%, #38BDF8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* ==========================================================================
+   EXPLORE BUTTON — Default white + blue border; hover gradient blue
+   ========================================================================== */
+.explore-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #089EC2;
+  background: #FFFFFF;
+  border: 1px solid #C5DDF5;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  text-decoration: none;
+}
+
+.explore-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #0AA6C6, #3285FF);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+  border-radius: 9999px;
+}
+
+.explore-btn:hover::before {
+  opacity: 1;
+}
+
+.explore-btn:hover {
+  color: #FFFFFF !important;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(50, 133, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+html.dark .explore-btn {
+  color: #2DD4F0;
+  background: transparent;
+  border-color: #244277;
+}
+
+html.dark .explore-btn:hover {
+  color: #FFFFFF !important;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(45, 212, 240, 0.30);
+}
+
+/* Ensure white text stays white inside gradient hover (light mode override) */
+html.light .explore-btn:hover,
+html.light .explore-btn:hover * {
+  color: #FFFFFF !important;
+}
+
+.section-heading-container h1,
+.section-heading-container h2,
+.section-heading-container h3,
+.hardware-platforms-heading-container h2 {
+  color: #0D1733 !important;
+}
+
+/* Span highlight inside section headings always retains bright blue / cyan accent */
+.section-heading-container h1 span,
+.section-heading-container h2 span,
+.section-heading-container h3 span,
+.hardware-platforms-heading-container h2 span {
+  color: #1672E8 !important;
+  background: linear-gradient(90deg, #0284C7 0%, #3285FF 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline !important;
+}
+
+html.dark .section-heading-container h1 span,
+html.dark .section-heading-container h2 span,
+html.dark .section-heading-container h3 span,
+html.dark .hardware-platforms-heading-container h2 span {
+  color: #2DD4F0 !important;
+  background: linear-gradient(90deg, #2DD4F0 0%, #38BDF8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline !important;
+}
+
+/* Section heading description - Dark navy in light mode, clean slate in dark mode */
+.section-heading-description {
+  color: #0D1733 !important;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+html.dark .section-heading-description {
+  color: #CBD5E1 !important;
+}
+
+/* Card subtitle blue � overrides global html.light p rule */
+.card-subtitle-blue {
+  color: #1672E8 !important;
+}
+
+
+/* ==========================================================================
+   Industry & Engineering Capabilities Responsive Scrolling & Desktop Grid
+   - Mobile (< 1024px): Smooth continuous right-to-left marquee animation
+   - Desktop (>= 1024px): Animation disabled (none), original grid restored
+   ========================================================================== */
+
+/* Keyframe Animations */
+@keyframes industryMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes capabilityMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile & Tablet (< 1024px): Infinite Right-to-Left Scrolling Carousel */
+@media (max-width: 1023px) {
+  .industry-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    animation: industryMarqueeScroll 30s linear infinite !important;
+    will-change: transform;
+  }
+
+  .capability-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    animation: capabilityMarqueeScroll 30s linear infinite !important;
+    will-change: transform;
+  }
+
+  .industry-marquee-track:hover,
+  .industry-marquee-track:focus-within,
+  .industry-marquee-track:active,
+  .capability-marquee-track:hover,
+  .capability-marquee-track:focus-within,
+  .capability-marquee-track:active {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Desktop View (1024px and above): Animation Disabled & Original Grid Restored */
+@media (min-width: 1024px) {
+
+  .industry-carousel-viewport,
+  .capability-carousel-viewport {
+    overflow: visible !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    cursor: default !important;
+  }
+
+  .industry-marquee-track,
+  .capability-marquee-track {
+    display: block !important;
+    width: 100% !important;
+    animation: none !important;
+    transform: none !important;
+    white-space: normal !important;
+  }
+
+  .carousel-clone-track {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Key Capabilities Mobile Marquee Carousel (< 640px)
+   ========================================================================== */
+@keyframes keyCapabilitiesMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 639px) {
+  .key-capabilities-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    animation: keyCapabilitiesMarqueeScroll 30s linear infinite !important;
+    will-change: transform;
+  }
+
+  .key-capabilities-marquee-track:hover,
+  .key-capabilities-marquee-track:focus-within,
+  .key-capabilities-marquee-track:active {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .key-capabilities-carousel-viewport {
+    overflow: visible !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    cursor: default !important;
+  }
+
+  .key-capabilities-marquee-track {
+    display: block !important;
+    width: 100% !important;
+    animation: none !important;
+    transform: none !important;
+    white-space: normal !important;
+  }
+
+  .key-capabilities-clone-track {
+    display: none !important;
+  }
+}
+
+/* Hide scrollbar utility across all browsers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ==========================================================================
+   Global Typical Applications Infinite Horizontal Carousel (Right-to-Left)
+   ========================================================================== */
+
+@keyframes typicalAppsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.typical-apps-marquee-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  width: max-content !important;
+  animation: typicalAppsMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+.typical-apps-marquee-track:hover,
+.typical-apps-marquee-track:focus-within,
+.typical-apps-marquee-track:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typical-apps-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE SOLUTIONS AUTO-SLIDING CAROUSEL ANIMATIONS (600–800ms)
+   ========================================================================== */
+@keyframes solutionSlideInRight {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes solutionSlideOutLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes solutionSlideInLeft {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes solutionSlideOutRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.solution-slide-in-right {
+  animation: solutionSlideInRight 700ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.solution-slide-out-left {
+  animation: solutionSlideOutLeft 700ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.solution-slide-in-left {
+  animation: solutionSlideInLeft 700ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.solution-slide-out-right {
+  animation: solutionSlideOutRight 700ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-slide-in-right,
+  .solution-slide-out-left,
+  .solution-slide-in-left,
+  .solution-slide-out-right {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
