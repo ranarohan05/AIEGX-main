@@ -21,7 +21,7 @@ export const RZV2H_PLATFORM_DATA = {
   ],
   hero: {
     tag: 'EMBEDDED HARDWARE PLATFORMS',
-    family: 'Renesas RZ/V2H Family',
+    family: 'RZ/V2H-Based Hardware',
     title: 'RZ/V2H-Based Platform',
     subtitle: 'High-Performance Edge AI',
     description:

@@ -145,11 +145,6 @@ export default function ProductGallery({ images = [], productName = 'Product', b
                   alt={img.alt || `Thumbnail ${idx + 1}`}
                   className="w-full h-full object-contain"
                 />
-                {img.model3d && (
-                  <span className="absolute bottom-0.5 right-0.5 px-1 rounded bg-[#0D1733]/90 text-[8px] font-mono text-[#2DD4F0]">
-                    3D
-                  </span>
-                )}
               </button>
             );
           })}

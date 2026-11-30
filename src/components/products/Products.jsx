@@ -168,6 +168,11 @@ function HardwareCard({ product, className = '' }) {
             {label}
           </span>
         ))}
+        {product.id === 'rz-v2h' && (
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-300/80 dark:border-amber-700/50">
+            In Development
+          </span>
+        )}
       </div>
 
       {/* 7. Explore Platform button */}

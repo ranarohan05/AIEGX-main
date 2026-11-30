@@ -120,24 +120,24 @@ export default function AboutUsPage() {
       icon: CircuitBoard,
     },
     {
-      title: 'System on Modules (SoM)',
-      desc: 'Compact, high-density computing modules adhering to industry-standard SMARC and proprietary form factors with 10+ year guaranteed supply lifecycles.',
-      icon: Cpu,
-    },
-    {
-      title: 'Single Board Computers (SBC)',
-      desc: 'Production-ready, turn-key single-board computers featuring rich peripheral I/O, display interfaces, dual Gigabit Ethernet, and camera inputs.',
-      icon: Server,
-    },
-    {
       title: 'Embedded Linux & BSP Development',
       desc: 'Custom Yocto Project recipes, CIP Super Long Term Support (SLTS) kernels, real-time PREEMPT_RT patches, peripheral drivers, and camera ISP tuning.',
       icon: Terminal,
     },
     {
+      title: 'System on Modules (SoM)',
+      desc: 'Compact, high-density computing modules adhering to industry-standard SMARC and proprietary form factors with 10+ year guaranteed supply lifecycles.',
+      icon: Cpu,
+    },
+    {
       title: 'Hardware and Software Integration',
       desc: 'Seamless co-design uniting carrier boards, sensor interfaces (MIPI CSI-2, GMSL2), hardware ISP pipelines, and industrial communication protocols.',
       icon: Layers,
+    },
+    {
+      title: 'Single Board Computers (SBC)',
+      desc: 'Production-ready, turn-key single-board computers featuring rich peripheral I/O, display interfaces, dual Gigabit Ethernet, and camera inputs.',
+      icon: Server,
     },
     {
       title: 'Edge AI Implementation',
@@ -240,38 +240,29 @@ export default function AboutUsPage() {
               <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-slate-200/80 dark:border-white/10 text-xs font-medium text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0] shrink-0" />
-                  <span>10+ Year Longevity</span>
+                  <span>Embedded Platforms &amp; SoMs</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0] shrink-0" />
-                  <span>Production-Ready Hardware</span>
+                  <span>End-to-End Engineering Services</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0] shrink-0" />
-                  <span>Industrial-Grade Silicon</span>
+                  <span>Production-Ready Solutions</span>
                 </div>
               </div>
             </div>
 
             {/* Right Visual Showcase */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-lg rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-white/60 dark:bg-[#101936]/60 backdrop-blur-md shadow-2xl p-2.5 sm:p-3 group">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-[#0b1226]">
+              <div className="relative w-full max-w-lg rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-white/60 dark:bg-[#101936]/60 backdrop-blur-md shadow-2xl group">
+                <div className="relative w-full aspect-video overflow-hidden bg-slate-100 dark:bg-[#0b1226]">
                   <img
-                    src="/images/aiegx-hardware-som-hd.jpg"
-                    alt="AIEGX Embedded Computing Platform"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    src="/images/Blue Circuit Board Module Close-Up.png"
+                    alt="A clean AIEGX embedded circuit board module"
+                    className="w-full h-full object-cover object-center"
                     loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                    <span className="text-[11px] font-mono tracking-wider uppercase bg-[#089EC2]/90 px-2.5 py-1 rounded text-white font-semibold">
-                      Embedded Hardware Platform
-                    </span>
-                    <span className="text-[11px] font-mono text-white/80 bg-black/40 px-2 py-0.5 rounded">
-                      Production Ready
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -288,15 +279,20 @@ export default function AboutUsPage() {
       >
         <div id="who-we-are" className="sr-only" />
         <div className="section-container">
-          <SectionHeadingContainer
-            subheading="ABOUT AIEGX"
-            heading="Company Overview"
-            description="Specialized engineering in embedded computing platforms, System on Modules, and deterministic Edge AI."
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#101936] p-5 sm:p-7 lg:p-8 shadow-xs">
             {/* Left: Company Description */}
             <div className="lg:col-span-7 flex flex-col space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="space-y-2">
+                <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#089EC2] dark:text-[#2DD4F0]">
+                  ABOUT AIEGX
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
+                  Company Overview
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Specialized engineering in embedded computing platforms, System on Modules, and deterministic Edge AI.
+                </p>
+              </div>
               <p>
                 <strong className="text-[#14213D] dark:text-white font-semibold">AIEGX</strong> is an advanced embedded technology company dedicated to engineering high-performance embedded computing hardware, System on Modules (SoM), and industrial Edge AI solutions. We bridge the critical gap between complex semiconductor architectures and deployment-ready industrial systems.
               </p>
@@ -330,23 +326,14 @@ export default function AboutUsPage() {
 
             {/* Right: Company Hardware Visual */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-slate-50 dark:bg-[#101936] shadow-xl p-2.5 sm:p-3 group">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-[#0b1226]">
+              <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-slate-50 dark:bg-[#101936] shadow-xl group">
+                <div className="relative w-full aspect-square overflow-hidden bg-slate-100 dark:bg-[#0b1226]">
                   <img
                     src="/images/industrial-computing-hd.png"
                     alt="AIEGX Industrial Embedded Computing"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                    <span className="text-[11px] font-mono tracking-wider uppercase bg-[#089EC2]/90 px-2.5 py-1 rounded text-white font-semibold">
-                      Industrial Hardware
-                    </span>
-                    <span className="text-[11px] font-mono text-white/80 bg-black/40 px-2 py-0.5 rounded">
-                      Production Grade
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -354,93 +341,14 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────────────
-          Section 2: Why AIEGX
-      ────────────────────────────────────────────────────────── */}
+      {/* Section 2: Hardware Integration Standards */}
       <section
-        id="why-aiegx"
-        className="py-12 sm:py-16 bg-[#F5F8FC] dark:bg-[#0D1733] border-b border-slate-200/80 dark:border-white/10 scroll-mt-24 sm:scroll-mt-28 transition-colors duration-300"
+        id="hardware-integration-standards"
+        className="py-10 sm:py-12 bg-[#F5F8FC] dark:bg-[#0D1733] border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300"
       >
         <div className="section-container">
-          <SectionHeadingContainer
-            subheading="OUR VALUE PROPOSITION"
-            heading="Why AIEGX"
-            description="Why leading technology companies and system integrators choose AIEGX as their embedded hardware partner."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
-            {whyChoosePoints.map((point, pIdx) => {
-              const Icon = point.icon;
-              return (
-                <div
-                  key={pIdx}
-                  className="bg-white dark:bg-[#101936] rounded-2xl p-6 border border-slate-200/90 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#089EC2]/40 dark:hover:border-[#2DD4F0]/40 transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-blue-200/60 dark:border-white/10 flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-
-                    <h3 className="text-base font-bold text-[#14213D] dark:text-white mb-2">
-                      {point.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {point.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────────────
-          Section 3: Our Expertise
-      ────────────────────────────────────────────────────────── */}
-      <section
-        id="our-expertise"
-        className="py-12 sm:py-16 bg-white dark:bg-[#0e1630] border-b border-slate-200/80 dark:border-white/10 scroll-mt-24 sm:scroll-mt-28 transition-colors duration-300"
-      >
-        <div id="what-we-do" className="sr-only" />
-        <div id="expertise" className="sr-only" />
-        <div className="section-container">
-          <SectionHeadingContainer
-            subheading="TECHNICAL CAPABILITIES"
-            heading="Our Expertise"
-            description="End-to-end technical capabilities across silicon architecture, carrier hardware, embedded Linux, and real-time AI."
-          />
-
-          {/* 6 Capabilities Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
-            {expertiseItems.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-slate-50 dark:bg-[#152144]/60 rounded-2xl p-6 border border-slate-200/80 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#089EC2]/40 dark:hover:border-[#2DD4F0]/40 transition-all duration-200 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-slate-200 dark:border-white/10 flex items-center justify-center mb-4 group-hover:bg-[#089EC2] group-hover:text-white dark:group-hover:bg-[#2DD4F0] dark:group-hover:text-[#0D1733] transition-colors duration-200">
-                      <Icon className="w-5 h-5" />
-                    </div>
-
-                    <h3 className="text-base sm:text-lg font-bold text-[#14213D] dark:text-white mb-2 group-hover:text-[#089EC2] dark:group-hover:text-[#2DD4F0] transition-colors">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
           {/* Hardware & Technology Visual Showcase */}
-          <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/70 to-slate-50 dark:from-[#132042] dark:to-[#101936] border border-slate-200/90 dark:border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/70 to-slate-50 dark:from-[#132042] dark:to-[#101936] border border-slate-200/90 dark:border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="flex-1 space-y-2">
               <span className="text-xs font-mono font-bold tracking-wider uppercase text-[#089EC2] dark:text-[#2DD4F0]">
                 HARDWARE INTEGRATION STANDARDS
@@ -466,7 +374,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* ──────────────────────────────────────────────────────────
-          Section 4: Our Approach
+          Section 3: Our Approach
       ────────────────────────────────────────────────────────── */}
       <section
         id="our-approach"
@@ -492,7 +400,7 @@ export default function AboutUsPage() {
                   <div key={sIdx} className="flex flex-col items-center text-center group">
                     {/* Circle Node with Step Badge */}
                     <div className="relative mb-5">
-                      <div className="w-16 h-16 rounded-2xl bg-white dark:bg-[#101936] border-2 border-slate-200 dark:border-white/15 shadow-sm group-hover:border-[#089EC2] dark:group-hover:border-[#2DD4F0] flex items-center justify-center transition-all duration-200 group-hover:scale-105">
+                      <div className="w-16 h-16 rounded-full bg-white dark:bg-[#101936] border-2 border-slate-200 dark:border-white/15 shadow-sm group-hover:border-[#089EC2] dark:group-hover:border-[#2DD4F0] flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                         <Icon className="w-6 h-6 text-[#089EC2] dark:text-[#2DD4F0]" />
                       </div>
                       <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#089EC2] text-white shadow-xs">
@@ -546,6 +454,95 @@ export default function AboutUsPage() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────────────────────────────────────────────────────
+          Section 4: Our Expertise
+      ────────────────────────────────────────────────────────── */}
+      <section
+        id="our-expertise"
+        className="py-12 sm:py-16 bg-white dark:bg-[#0e1630] border-b border-slate-200/80 dark:border-white/10 scroll-mt-24 sm:scroll-mt-28 transition-colors duration-300"
+      >
+        <div id="what-we-do" className="sr-only" />
+        <div id="expertise" className="sr-only" />
+        <div className="section-container">
+          <SectionHeadingContainer
+            subheading="TECHNICAL CAPABILITIES"
+            heading="Our Expertise"
+            description="End-to-end technical capabilities across silicon architecture, carrier hardware, embedded Linux, and real-time AI."
+          />
+
+          {/* 6 Capabilities Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
+            {expertiseItems.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-slate-50 dark:bg-[#152144]/60 rounded-2xl p-6 border border-slate-200/80 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#089EC2]/40 dark:hover:border-[#2DD4F0]/40 transition-all duration-200 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-slate-200 dark:border-white/10 flex items-center justify-center mb-4 group-hover:bg-[#089EC2] group-hover:text-white dark:group-hover:bg-[#2DD4F0] dark:group-hover:text-[#0D1733] transition-colors duration-200">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold text-[#14213D] dark:text-white mb-2 group-hover:text-[#089EC2] dark:group-hover:text-[#2DD4F0] transition-colors">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+
+        </div>
+      </section>
+
+      {/* ──────────────────────────────────────────────────────────
+          Section 5: Why AIEGX
+      ────────────────────────────────────────────────────────── */}
+      <section
+        id="why-aiegx"
+        className="py-12 sm:py-16 bg-[#F5F8FC] dark:bg-[#0D1733] border-b border-slate-200/80 dark:border-white/10 scroll-mt-24 sm:scroll-mt-28 transition-colors duration-300"
+      >
+        <div className="section-container">
+          <SectionHeadingContainer
+            subheading="OUR VALUE PROPOSITION"
+            heading="Why AIEGX"
+            description="Why leading technology companies and system integrators choose AIEGX as their embedded hardware partner."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
+            {whyChoosePoints.map((point, pIdx) => {
+              const Icon = point.icon;
+              return (
+                <div
+                  key={pIdx}
+                  className="bg-white dark:bg-[#101936] rounded-2xl p-6 border border-slate-200/90 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#089EC2]/40 dark:hover:border-[#2DD4F0]/40 transition-all duration-200 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-blue-200/60 dark:border-white/10 flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <h3 className="text-base font-bold text-[#14213D] dark:text-white mb-2">
+                      {point.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {point.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
