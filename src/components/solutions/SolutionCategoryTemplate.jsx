@@ -48,6 +48,30 @@ export default function SolutionCategoryTemplate({ data }) {
     }
   };
 
+  const handleBottomContact = (e) => {
+    const modalSolutionIds = [
+      'vehicle-mobility',
+      'video-surveillance',
+      'defence-advanced-vision',
+    ];
+
+    if (modalSolutionIds.includes(data.id)) {
+      e.preventDefault();
+      handleOpenEnquiry(data.title);
+      return;
+    }
+
+    navigateTo('#contact', e);
+  };
+
+  const bottomContactClassName = [
+    'vehicle-mobility',
+    'video-surveillance',
+    'defence-advanced-vision',
+  ].includes(data.id)
+    ? 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#089EC2] to-[#0284C7] hover:from-[#0aa8cf] hover:to-[#0394de] shadow-lg shadow-[#089EC2]/25 dark:shadow-cyan-950/40 transition-all duration-200 cursor-pointer active:scale-[0.98]'
+    : 'px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 bg-white dark:bg-[#17264D] hover:bg-slate-50 dark:hover:bg-[#1E3360] border border-slate-200 dark:border-white/10 cursor-pointer transition-colors';
+
   return (
     <div className="flex flex-col w-full max-w-full min-w-0 overflow-x-hidden bg-[#F5F8FC] dark:bg-[#0D1733] text-[#14213D] dark:text-[#F8FAFC] transition-colors duration-300">
 
@@ -162,8 +186,8 @@ export default function SolutionCategoryTemplate({ data }) {
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
             <a
               href="#contact"
-              onClick={(e) => navigateTo('#contact', e)}
-              className="px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 bg-white dark:bg-[#17264D] hover:bg-slate-50 dark:hover:bg-[#1E3360] border border-slate-200 dark:border-white/10 cursor-pointer transition-colors"
+              onClick={handleBottomContact}
+              className={bottomContactClassName}
             >
               {data.ctaSecondaryButtonText || 'Contact Our Team'}
             </a>

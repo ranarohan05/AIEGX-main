@@ -17,7 +17,7 @@ export default function Footer() {
               className="mb-4" 
               imgClassName="w-10 h-10 sm:w-11 sm:h-11" 
               tagline="EMBEDDED HARDWARE & INTEGRATED SOLUTIONS"
-              taglineClassName="text-[8px] min-[380px]:text-[9px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-bold tracking-tight sm:tracking-normal leading-tight mt-0.5 select-none whitespace-nowrap uppercase text-[#52647D]"
+              taglineClassName="text-[8px] min-[380px]:text-[9px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-extrabold tracking-tight sm:tracking-normal leading-tight mt-0.5 select-none whitespace-nowrap uppercase text-[#40536D] dark:text-[#AAB6D0]"
             />
 
             <p className="text-sm text-[#52627C] dark:text-[#AAB6D0] leading-relaxed max-w-sm mb-6">
