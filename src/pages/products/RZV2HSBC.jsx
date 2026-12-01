@@ -67,7 +67,7 @@ export default function RZV2HSBC() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Product Hardware Image / Gallery */}
             <div className="order-1 lg:order-1 lg:col-span-5 flex flex-col justify-center min-w-0 w-full">
-              <ProductGallery images={product.gallery} badge="SBC" productName={product.title} />
+              <ProductGallery images={product.gallery} productName={product.title} />
             </div>
 
             {/* Right Column: Product Information & CTAs */}
@@ -118,7 +118,7 @@ export default function RZV2HSBC() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#089EC2] to-[#3285FF] hover:from-[#078BAA] hover:to-[#256FE0] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Request Commercial Quote</span>
+                  <span>Request Quote</span>
                 </button>
 
                 <button
@@ -126,51 +126,17 @@ export default function RZV2HSBC() {
                   onClick={() =>
                     setEnquiryModal({
                       isOpen: true,
-                      type: 'Evaluation Kit',
+                      type: 'Request Evaluation',
                     })
                   }
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#17264A] hover:bg-[#F0F5FA] dark:hover:bg-[#1E325E] border border-[#DCE8F5] dark:border-[#24355A] text-[#14213D] dark:text-[#F8FAFC] font-semibold text-sm transition-all duration-200 cursor-pointer"
                 >
                   <FlaskConical className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0]" />
-                  <span>Technical Evaluation Kit</span>
+                  <span>Request Evaluation</span>
                 </button>
+
               </div>
 
-              {/* Key Specs Ribbon */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-6 mt-6 border-t border-[#DCE8F5] dark:border-[#24355A] w-full max-w-2xl">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    Processor
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    Renesas RZ/V2H
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    AI Performance
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    10 TOPS DRP-AI
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    Multi-Camera
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    Up to 8 Streams
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    Longevity
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    10+ Year SLTS
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -191,13 +157,16 @@ export default function RZV2HSBC() {
         onRequestDatasheet={() =>
           setEnquiryModal({ isOpen: true, type: 'Download Datasheet' })
         }
+        onContactTeam={() =>
+          setEnquiryModal({ isOpen: true, type: 'Contact Engineering Team' })
+        }
       />
 
       {/* Modal for Enquiry / Quote */}
       <ProductEnquiryModal
         isOpen={enquiryModal.isOpen}
         onClose={() => setEnquiryModal({ isOpen: false, type: 'Request Quote' })}
-        type={enquiryModal.type}
+        initialType={enquiryModal.type}
         productName="RZ/V2H Embedded Computing Platform"
       />
     </div>

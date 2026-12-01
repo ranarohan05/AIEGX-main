@@ -26,7 +26,6 @@ export const RZV2H_PLATFORM_DATA = {
     subtitle: 'High-Performance Edge AI',
     description:
       'Explore the Renesas RZ/V2H processor platform for advanced vision AI and multi-camera applications. AIEGX SBC hardware is in development.',
-    statusBadge: 'IN DEVELOPMENT',
     hideExploreHardware: true,
     ctaText: 'Contact Our Team',
     image: '/images/RZV2H.png',

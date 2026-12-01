@@ -135,7 +135,7 @@ export default function RZG2NSBC() {
                   onClick={() =>
                     setEnquiryModal({
                       isOpen: true,
-                      type: 'Request Evaluation Board',
+                      type: 'Request Evaluation',
                     })
                   }
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-[#089EC2] dark:text-[#2DD4F0] bg-white dark:bg-[#17264A] border border-[#C5DDF5] dark:border-[#244277] hover:border-[#089EC2] dark:hover:border-[#2DD4F0] shadow-xs transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
@@ -143,6 +143,7 @@ export default function RZG2NSBC() {
                   <FlaskConical className="w-4 h-4" />
                   <span>Request Evaluation</span>
                 </button>
+
               </div>
             </div>
           </div>

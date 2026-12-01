@@ -257,7 +257,7 @@ export default function RZG2LSMARCSoM({ productSlug = 'smarc-som' }) {
                 </div>
               )}
 
-              {/* Action Buttons: Request Quote + Request Evaluation */}
+              {/* Action Button: Request Quote */}
               <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
@@ -276,6 +276,7 @@ export default function RZG2LSMARCSoM({ productSlug = 'smarc-som' }) {
                   <FlaskConical className="w-4 h-4" />
                   <span>Request Evaluation</span>
                 </button>
+
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, MessageSquare, X, CheckCircle2, Send } from 'lucide-react';
+import { MessageSquare, X, CheckCircle2, Send } from 'lucide-react';
 import SectionHeadingContainer from '../common/SectionHeadingContainer';
 
 /**
@@ -9,7 +9,6 @@ export default function ProductEnquiry({
   productName = 'RZ/G2L Platform',
   description,
   bottomMessage,
-  onRequestQuote,
   onContactTeam,
 }) {
   return (
@@ -44,15 +43,6 @@ export default function ProductEnquiry({
           </p>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={onRequestQuote}
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-[#0D1733] bg-gradient-to-r from-[#2DD4F0] to-[#3285FF] hover:from-[#4be0f7] hover:to-[#4392ff] shadow-lg shadow-[#3285FF]/25 hover:shadow-[#2DD4F0]/35 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span>Request a Quote</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-
             <button
               type="button"
               onClick={onContactTeam}

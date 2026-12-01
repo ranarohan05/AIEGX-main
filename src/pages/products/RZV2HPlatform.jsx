@@ -129,7 +129,7 @@ export default function RZV2HPlatform() {
       <ProductEnquiryModal
         isOpen={enquiryModal.isOpen}
         onClose={() => setEnquiryModal({ isOpen: false, type: 'Request Quote' })}
-        type={enquiryModal.type}
+        initialType={enquiryModal.type}
         productName="RZ/V2H Platform"
       />
     </div>

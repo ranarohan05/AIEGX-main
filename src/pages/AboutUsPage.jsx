@@ -8,7 +8,6 @@ import {
   Zap,
   Building2,
   Target,
-  Sparkles,
   MessageSquare,
   Clock,
   Terminal,
@@ -19,7 +18,6 @@ import {
   Search,
   PenTool,
   Code2,
-  Check,
   ChevronRight,
   Sliders
 } from 'lucide-react';
@@ -82,32 +80,32 @@ export default function AboutUsPage() {
   const whyChoosePoints = [
     {
       title: 'Reliable Embedded Platforms',
-      desc: 'Architected for rigorous operating envelopes, wide thermal ranges (-40°C to +85°C/+105°C), high vibration, and continuous 24/7 industrial uptime.',
+      desc: 'Designed for industrial environments with wide operating temperatures, high vibration and continuous operation.',
       icon: ShieldCheck,
     },
     {
       title: 'Production-Ready Hardware',
-      desc: 'Fully verified reference carrier designs and off-the-shelf single board computers that shorten engineering validation and accelerate time-to-market.',
+      desc: 'Verified reference designs and turn-key platforms that reduce development time and time-to-market.',
       icon: CheckCircle2,
     },
     {
       title: 'Engineering Expertise',
-      desc: 'Direct collaboration with embedded hardware designers, Linux kernel maintainers, and camera sensor tuning engineers from concept to volume production.',
+      desc: 'Collaborative team with experience in hardware, Linux/Yocto and camera integration.',
       icon: Award,
     },
     {
       title: 'Long-Term Product Support',
-      desc: 'Guaranteed 10+ year availability roadmaps backed by long-term silicon commitments, protecting your hardware investments against premature obsolescence.',
+      desc: 'Sustained product availability and engineering support across the product lifecycle.',
       icon: Clock,
     },
     {
       title: 'Scalable Computing Solutions',
-      desc: 'Modular pin-compatible System on Modules and flexible hardware configurations enable seamless performance upgrades as compute requirements grow.',
+      desc: 'Modular and flexible platforms that scale with application and performance needs.',
       icon: Zap,
     },
     {
       title: 'Industrial-Grade Performance',
-      desc: 'Deterministic local compute, low-latency vision inference, and hardware-accelerated ISP pipelines with zero dependency on external cloud networks.',
+      desc: 'Deterministic, low-latency computing with hardware acceleration for real-time workloads.',
       icon: Cpu,
     },
   ];
@@ -116,32 +114,32 @@ export default function AboutUsPage() {
   const expertiseItems = [
     {
       title: 'Embedded Hardware Design',
-      desc: 'High-speed multi-layer PCB layout, controlled impedance routing, power sequencing, rugged thermal dissipation, and industrial EMC/EMI compliance.',
+      desc: 'High-speed multi-layer PCB design, impedance control, power sequencing, thermal design and EMC/EMI compliance.',
       icon: CircuitBoard,
     },
     {
-      title: 'Embedded Linux & BSP Development',
-      desc: 'Custom Yocto Project recipes, CIP Super Long Term Support (SLTS) kernels, real-time PREEMPT_RT patches, peripheral drivers, and camera ISP tuning.',
-      icon: Terminal,
-    },
-    {
       title: 'System on Modules (SoM)',
-      desc: 'Compact, high-density computing modules adhering to industry-standard SMARC and proprietary form factors with 10+ year guaranteed supply lifecycles.',
+      desc: 'Compact, high-density modules with industry-standard form factors and long-term supply.',
       icon: Cpu,
     },
     {
-      title: 'Hardware and Software Integration',
-      desc: 'Seamless co-design uniting carrier boards, sensor interfaces (MIPI CSI-2, GMSL2), hardware ISP pipelines, and industrial communication protocols.',
-      icon: Layers,
-    },
-    {
       title: 'Single Board Computers (SBC)',
-      desc: 'Production-ready, turn-key single-board computers featuring rich peripheral I/O, display interfaces, dual Gigabit Ethernet, and camera inputs.',
+      desc: 'Turn-key computing platforms with rich I/O, display interfaces, networking and camera inputs.',
       icon: Server,
     },
     {
+      title: 'Embedded Linux & BSP Development',
+      desc: 'Custom Yocto projects, board bring-up, kernel, drivers and camera ISP tuning.',
+      icon: Terminal,
+    },
+    {
+      title: 'Hardware and Software Integration',
+      desc: 'Seamless integration of carrier boards, sensors, camera interfaces (MIPI CSI-2, GMSL2) and industrial protocols.',
+      icon: Layers,
+    },
+    {
       title: 'Edge AI Implementation',
-      desc: 'Hardware-accelerated neural inferencing platforms with dedicated neural co-processors (DRP-AI) for real-time on-device computer vision.',
+      desc: 'Hardware-accelerated AI inference on embedded platforms for real-time, on-device applications.',
       icon: BrainCircuit,
     },
   ];
@@ -151,31 +149,31 @@ export default function AboutUsPage() {
     {
       step: '01',
       title: 'Understand Requirements',
-      desc: 'Deep-dive architectural consultation analyzing compute throughput, neural network models, thermal envelopes, I/O interfaces, and longevity goals.',
+      desc: 'Analyse use cases, performance needs, interfaces and compliance goals.',
       icon: Search,
     },
     {
       step: '02',
       title: 'Engineering & Design',
-      desc: 'Schematic capture, high-speed multi-layer PCB layout, thermal simulation modeling, power sequencing, and preliminary BSP planning.',
+      desc: 'Schematic capture, multi-layer PCB layout, power and thermal design, and BSP planning.',
       icon: PenTool,
     },
     {
       step: '03',
       title: 'Development & Integration',
-      desc: 'Rapid prototyping, carrier board bring-up, custom Yocto Linux image tailoring, camera ISP sensor tuning, and neural network compilation.',
+      desc: 'Rapid prototyping, carrier bring-up, Linux/Yocto platform, driver enablement and application integration.',
       icon: Code2,
     },
     {
       step: '04',
       title: 'Testing & Validation',
-      desc: 'Signal integrity verification, thermal shock chamber stress testing, industrial EMI/EMC pre-compliance, and 24/7 continuous operational benchmarking.',
+      desc: 'Signal integrity, thermal, environmental and compliance testing for production readiness.',
       icon: ShieldCheck,
     },
     {
       step: '05',
       title: 'Deployment & Support',
-      desc: 'Seamless transition to certified volume manufacturing, hardware revision control, CIP Linux security updates, and dedicated engineering support.',
+      desc: 'Seamless transition to volume production with long-term product and engineering support.',
       icon: CheckCircle2,
     },
   ];
@@ -212,7 +210,7 @@ export default function AboutUsPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-2xl">
-                AIEGX is a specialized technology company pioneering high-reliability embedded computing platforms, System on Modules (SoM), industrial single-board computers, and production-grade edge AI solutions. We empower global innovators to deploy deterministic intelligence across mission-critical systems.
+                AIEGX develops advanced embedded hardware, software and integrated solutions, providing engineering services for diverse applications. We combine platform expertise, system integration and application development to deliver reliable, high-performance and production-ready solutions.
               </p>
 
               {/* Action Buttons */}
@@ -289,39 +287,13 @@ export default function AboutUsPage() {
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
                   Company Overview
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Specialized engineering in embedded computing platforms, System on Modules, and deterministic Edge AI.
-                </p>
               </div>
               <p>
-                <strong className="text-[#14213D] dark:text-white font-semibold">AIEGX</strong> is an advanced embedded technology company dedicated to engineering high-performance embedded computing hardware, System on Modules (SoM), and industrial Edge AI solutions. We bridge the critical gap between complex semiconductor architectures and deployment-ready industrial systems.
+                AIEGX is an advanced embedded technology company dedicated to engineering high-performance embedded computing hardware, System on Modules (SoM), and industrial Edge AI solutions. We bridge the gap between complex semiconductor architectures and deployment-ready industrial systems.
               </p>
               <p>
-                Our core engineering focus spans modular System on Modules, turn-key Single Board Computers (SBC), ruggedized industrial computing platforms, and hardware-accelerated Edge AI inferencing. By uniting high-speed carrier design with hardened Linux board support packages (BSP), AIEGX empowers technology innovators across industrial automation, intelligent mobility, smart surveillance, and defense.
+                Our core engineering focus spans modular System on Modules, turn-key Single Board Computers (SBC), ruggedized industrial computing platforms, and hardware-accelerated Edge AI inference across industrial automation, intelligent mobility, smart surveillance and defence.
               </p>
-
-              {/* Key Focus Badges */}
-              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-[#152144]/60 border border-slate-200/80 dark:border-white/10">
-                  <div className="w-5 h-5 rounded-md bg-[#089EC2]/10 dark:bg-[#2DD4F0]/10 text-[#089EC2] dark:text-[#2DD4F0] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-[#14213D] dark:text-white">Embedded Hardware &amp; SoMs</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Modular, long-lifecycle System on Modules and verified carrier platforms.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-[#152144]/60 border border-slate-200/80 dark:border-white/10">
-                  <div className="w-5 h-5 rounded-md bg-[#089EC2]/10 dark:bg-[#2DD4F0]/10 text-[#089EC2] dark:text-[#2DD4F0] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-[#14213D] dark:text-white">Industrial Computing &amp; Edge AI</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Hardware DRP-AI inferencing and deterministic real-time Linux execution.</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Right: Company Hardware Visual */}
@@ -357,7 +329,7 @@ export default function AboutUsPage() {
                 Engineered for High-Density Signal Integrity &amp; Extended Lifecycles
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                Our board layouts undergo rigorous simulation for impedance matching, thermal dissipation, and industrial EMC/EMI compliance to guarantee continuous field reliability.
+                Our board layouts undergo rigorous simulation for impedance matching, thermal dissipation and industrial EMC/EMI compliance to ensure reliable and continuous field operation.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -383,10 +355,10 @@ export default function AboutUsPage() {
         <div id="engineering-capabilities" className="sr-only" />
         <div className="section-container">
           <SectionHeadingContainer
-            subheading="DEVELOPMENT WORKFLOW"
+            subheading={<span className="text-[#089EC2] dark:text-[#2DD4F0]">DEVELOPMENT WORKFLOW</span>}
             heading="Our Approach"
-            description="A structured, agile development process guiding your embedded project from initial concept to certified volume production."
-          />
+            description="A structured, agile development process guiding your embedded project from initial concept to deployment."
+          >
 
           {/* Desktop Timeline (Horizontal Process) */}
           <div className="hidden md:block mt-12 relative">
@@ -455,6 +427,7 @@ export default function AboutUsPage() {
               })}
             </div>
           </div>
+          </SectionHeadingContainer>
         </div>
       </section>
 
@@ -469,10 +442,10 @@ export default function AboutUsPage() {
         <div id="expertise" className="sr-only" />
         <div className="section-container">
           <SectionHeadingContainer
-            subheading="TECHNICAL CAPABILITIES"
+            subheading={<span className="text-[#089EC2] dark:text-[#2DD4F0]">TECHNICAL CAPABILITIES</span>}
             heading="Our Expertise"
-            description="End-to-end technical capabilities across silicon architecture, carrier hardware, embedded Linux, and real-time AI."
-          />
+            description="End-to-end technical capabilities across silicon architecture, carrier hardware, embedded Linux and real-time AI."
+          >
 
           {/* 6 Capabilities Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
@@ -484,7 +457,7 @@ export default function AboutUsPage() {
                   className="bg-slate-50 dark:bg-[#152144]/60 rounded-2xl p-6 border border-slate-200/80 dark:border-white/10 shadow-xs hover:shadow-md hover:border-[#089EC2]/40 dark:hover:border-[#2DD4F0]/40 transition-all duration-200 flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-slate-200 dark:border-white/10 flex items-center justify-center mb-4 group-hover:bg-[#089EC2] group-hover:text-white dark:group-hover:bg-[#2DD4F0] dark:group-hover:text-[#0D1733] transition-colors duration-200">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] border border-blue-200/60 dark:border-white/10 flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" />
                     </div>
 
@@ -500,6 +473,7 @@ export default function AboutUsPage() {
               );
             })}
           </div>
+          </SectionHeadingContainer>
 
 
         </div>
@@ -514,10 +488,10 @@ export default function AboutUsPage() {
       >
         <div className="section-container">
           <SectionHeadingContainer
-            subheading="OUR VALUE PROPOSITION"
+            subheading={<span className="text-[#089EC2] dark:text-[#2DD4F0]">OUR VALUE PROPOSITION</span>}
             heading="Why AIEGX"
-            description="Why leading technology companies and system integrators choose AIEGX as their embedded hardware partner."
-          />
+            description="Why-to-eng technology companies and system integrators choose AIEGX as their embedded hardware partner."
+          >
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
             {whyChoosePoints.map((point, pIdx) => {
@@ -544,48 +518,13 @@ export default function AboutUsPage() {
               );
             })}
           </div>
+          </SectionHeadingContainer>
         </div>
       </section>
 
       {/* ──────────────────────────────────────────────────────────
           Final CTA Section
       ────────────────────────────────────────────────────────── */}
-      <section
-        id="contact"
-        className="py-14 sm:py-20 relative bg-gradient-to-b from-white to-blue-50/60 dark:from-[#0e1630] dark:to-[#081026] text-center border-t border-slate-200/80 dark:border-white/10 scroll-mt-24 sm:scroll-mt-28"
-      >
-        <div className="section-container max-w-3xl mx-auto flex flex-col items-center">
-          <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-[#17264D] text-[#089EC2] dark:text-[#2DD4F0] flex items-center justify-center mb-4 shadow-sm border border-blue-200/60 dark:border-white/10">
-            <Sparkles className="w-6 h-6" />
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#14213D] dark:text-white tracking-tight">
-            Let's Build Something Innovative Together
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-            Looking for reliable embedded computing and edge AI solutions? Connect with our engineering team to discuss your next project.
-          </p>
-
-          <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => handleOpenEnquiry('Final CTA Contact')}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#089EC2] to-[#0284C7] hover:from-[#0aa8cf] hover:to-[#0394de] shadow-lg shadow-[#089EC2]/25 dark:shadow-cyan-950/40 cursor-pointer active:scale-95 transition-all"
-            >
-              Contact
-            </button>
-            <button
-              type="button"
-              onClick={(e) => scrollToSection('company-overview', e)}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 bg-white dark:bg-[#17264D] hover:bg-slate-50 dark:hover:bg-[#1E3360] border border-slate-200 dark:border-white/10 cursor-pointer transition-colors"
-            >
-              Back to Overview
-            </button>
-          </div>
-        </div>
-      </section>
-
       {/* Product Enquiry Modal */}
       {enquiryModalOpen && (
         <ProductEnquiryModal

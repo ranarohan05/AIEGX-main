@@ -303,7 +303,11 @@ export default function Header() {
 
           {/* Extreme Left: Logo Icon, Brand Name & Tagline */}
           <div className="flex-shrink-0 flex items-center">
-            <Logo showTagline={true} tagline="EMBEDDED & EDGE AI" />
+            <Logo
+              showTagline={true}
+              tagline="EMBEDDED HARDWARE & INTEGRATED SOLUTIONS"
+              taglineClassName="text-[8px] min-[380px]:text-[9px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-bold tracking-tight sm:tracking-normal leading-tight mt-0.5 select-none whitespace-nowrap uppercase text-[#52647D]"
+            />
           </div>
 
           {/* Right: Clean Horizontal Navigation Row (Desktop) */}

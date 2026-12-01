@@ -142,7 +142,7 @@ export default function RZV2LSBC({ productSlug = 'sbc' }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Product Hardware Image / Gallery */}
             <div className="order-1 lg:order-1 lg:col-span-5 flex flex-col justify-center min-w-0 w-full">
-              <ProductGallery images={product.gallery} badge={product.badge || 'Hardware'} productName={product.title} />
+              <ProductGallery images={product.gallery} badge={productSlug === 'som' ? null : (product.badge || 'Hardware')} productName={product.title} />
             </div>
 
             {/* Right Column: Product Information & CTAs */}
@@ -242,54 +242,20 @@ export default function RZV2LSBC({ productSlug = 'sbc' }) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#089EC2] to-[#3285FF] hover:from-[#078BAA] hover:to-[#256FE0] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>{productSlug === 'dev-kit' ? 'Request Quote' : 'Request Commercial Quote'}</span>
+                  <span>Request Quote</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => openModal('Evaluation Kit')}
+                  onClick={() => openModal('Request Evaluation')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#17264A] hover:bg-[#F0F5FA] dark:hover:bg-[#1E325E] border border-[#DCE8F5] dark:border-[#24355A] text-[#14213D] dark:text-[#F8FAFC] font-semibold text-sm transition-all duration-200 cursor-pointer"
                 >
                   <FlaskConical className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0]" />
-                  <span>{productSlug === 'dev-kit' ? 'Request Evaluation' : 'Technical Evaluation Kit'}</span>
+                  <span>Request Evaluation</span>
                 </button>
+
               </div>
 
-              {/* Key Specs Ribbon */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-6 mt-6 border-t border-[#DCE8F5] dark:border-[#24355A] w-full max-w-2xl">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    {productSlug === 'dev-kit' ? 'PROCESSOR' : 'Processor'}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    Renesas RZ/V2L
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    {productSlug === 'dev-kit' ? 'AI ACCELERATION' : 'AI Acceleration'}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    {productSlug === 'dev-kit' ? 'DRP-AI (0.5 TOPS)' : 'DRP-AI (0.5 TOPS/W)'}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    {productSlug === 'dev-kit' ? 'PLATFORM' : 'Power Profile'}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    {productSlug === 'dev-kit' ? 'Integrated SMARC SoM + Carrier Board' : 'Sub-4W Fanless'}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#52627C] dark:text-[#AAB6D0]">
-                    {productSlug === 'dev-kit' ? 'SOFTWARE' : 'Longevity'}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F8FAFC] mt-0.5 truncate">
-                    {productSlug === 'dev-kit' ? 'Renesas RZ/V Verified Linux Package' : '10+ Year SLTS'}
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

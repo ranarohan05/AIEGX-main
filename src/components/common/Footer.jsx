@@ -16,8 +16,8 @@ export default function Footer() {
             <Logo 
               className="mb-4" 
               imgClassName="w-10 h-10 sm:w-11 sm:h-11" 
-              tagline="Embedded Hardware & Integrated Solutions"
-              taglineClassName="text-xs sm:text-sm font-medium text-[#64748B] dark:text-[#AAB6D0] mt-0.5 sm:mt-1.5 leading-none select-none truncate"
+              tagline="EMBEDDED HARDWARE & INTEGRATED SOLUTIONS"
+              taglineClassName="text-[8px] min-[380px]:text-[9px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-bold tracking-tight sm:tracking-normal leading-tight mt-0.5 select-none whitespace-nowrap uppercase text-[#52647D]"
             />
 
             <p className="text-sm text-[#52627C] dark:text-[#AAB6D0] leading-relaxed max-w-sm mb-6">
@@ -46,7 +46,6 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-[#52627C] dark:text-[#AAB6D0]">
               <li><a href="/solutions/vehicle-mobility" onClick={(e) => navigateTo('/solutions/vehicle-mobility', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Vehicle & Mobility Solutions</a></li>
               <li><a href="/solutions/video-surveillance" onClick={(e) => navigateTo('/solutions/video-surveillance', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Video & Surveillance Solutions</a></li>
-              <li><a href="/solutions/industrial-machine-vision" onClick={(e) => navigateTo('/solutions/industrial-machine-vision', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Industrial & Machine Vision Solutions</a></li>
               <li><a href="/solutions/defence-advanced-vision" onClick={(e) => navigateTo('/solutions/defence-advanced-vision', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Defence & Advanced Vision Solutions</a></li>
             </ul>
           </div>
@@ -61,7 +60,6 @@ export default function Footer() {
               <li><a href="/#engineering-capabilities" onClick={(e) => navigateTo('/#engineering-capabilities', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Linux / Yocto BSP & Driver Development</a></li>
               <li><a href="/#engineering-capabilities" onClick={(e) => navigateTo('/#engineering-capabilities', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Camera & Multimedia Integration</a></li>
               <li><a href="/#engineering-capabilities" onClick={(e) => navigateTo('/#engineering-capabilities', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Edge AI Application Development</a></li>
-              <li><a href="/#engineering-capabilities" onClick={(e) => navigateTo('/#engineering-capabilities', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Custom Hardware Design</a></li>
               <li><a href="/about-us" onClick={(e) => navigateTo('/about-us', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">About Us</a></li>
               <li><a href="/contact-us" onClick={(e) => navigateTo('/contact-us', e)} className="hover:text-[#089EC2] dark:hover:text-[#2DD4F0] transition-colors">Contact</a></li>
             </ul>

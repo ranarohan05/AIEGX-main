@@ -83,11 +83,11 @@ export default function RZV2HProduct({ productSlug = 'sbc' }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => openModal('Evaluation Kit')}
+                  onClick={() => openModal('Request Evaluation')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#17264A] hover:bg-[#F0F5FA] dark:hover:bg-[#1E325E] border border-[#DCE8F5] dark:border-[#24355A] text-[#14213D] dark:text-[#F8FAFC] font-semibold text-sm transition-all duration-200 cursor-pointer"
                 >
                   <FlaskConical className="w-4 h-4 text-[#089EC2] dark:text-[#2DD4F0]" />
-                  <span>Technical Evaluation Kit</span>
+                  <span>Request Evaluation</span>
                 </button>
               </div>
               {/* Specs Ribbon */}
@@ -122,8 +122,8 @@ export default function RZV2HProduct({ productSlug = 'sbc' }) {
       </section>
 
       {/* Enquiry Modal */}
-      <ProductEnquiryModal isOpen={enquiryModal.isOpen} onClose={() => setEnquiryModal({ isOpen: false, type: 'Request Quote' })} type={enquiryModal.type} productName={product.title} documentName={enquiryModal.documentName} />
-      <ProductEnquiry productName={product.title} onRequestQuote={() => setEnquiryModal({ isOpen: true, type: 'Request Quote' })} onRequestDatasheet={() => setEnquiryModal({ isOpen: true, type: 'Download Datasheet' })} />
+      <ProductEnquiryModal isOpen={enquiryModal.isOpen} onClose={() => setEnquiryModal({ isOpen: false, type: 'Request Quote' })} initialType={enquiryModal.type} productName={product.title} documentName={enquiryModal.documentName} />
+      <ProductEnquiry productName={product.title} onRequestQuote={() => setEnquiryModal({ isOpen: true, type: 'Request Quote' })} onRequestDatasheet={() => setEnquiryModal({ isOpen: true, type: 'Download Datasheet' })} onContactTeam={() => openModal('Contact Engineering Team')} />
     </div>
   );
 }
