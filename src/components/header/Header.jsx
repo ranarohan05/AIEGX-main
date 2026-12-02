@@ -299,13 +299,15 @@ export default function Header() {
         ref={headerRef}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-2.5 pt-2 sm:px-4 sm:pt-2.5 md:p-0 pointer-events-none md:pointer-events-auto"
       >
-        <div className="w-full transition-all duration-300 flex items-center justify-between gap-2 sm:gap-4 pointer-events-auto bg-white/95 dark:bg-[#0D1733]/95 backdrop-blur-md border border-slate-200/90 dark:border-[#24355A]/90 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.4)] px-3 py-2 sm:px-4 sm:py-2.5 md:max-w-none md:rounded-none md:border-x-0 md:border-t-0 md:border-b md:border-slate-200/80 dark:md:border-[#24355A]/80 md:shadow-xs md:px-6 lg:px-8 xl:px-12 md:py-2.5 lg:py-3">
+        <div className="w-full transition-all duration-300 flex items-center justify-between gap-1 sm:gap-4 pointer-events-auto bg-white/95 dark:bg-[#0D1733]/95 backdrop-blur-md border border-slate-200/90 dark:border-[#24355A]/90 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.4)] px-2 py-2 sm:px-4 sm:py-2.5 md:max-w-none md:rounded-none md:border-x-0 md:border-t-0 md:border-b md:border-slate-200/80 dark:md:border-[#24355A]/80 md:shadow-xs md:px-6 lg:px-8 xl:px-12 md:py-2.5 lg:py-3">
 
           {/* Extreme Left: Logo Icon, Brand Name & Tagline */}
-          <div className="flex-shrink-0 flex items-center">
+          <div className="flex min-w-0 flex-1 items-center md:flex-none">
             <Logo
+              className="min-w-0 flex-1 md:flex-none"
               showTagline={true}
               tagline="EMBEDDED HARDWARE & INTEGRATED SOLUTIONS"
+              taglineClassName="text-[6px] min-[380px]:text-[7px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-extrabold tracking-[0.01em] sm:tracking-[0.04em] leading-tight mt-0.5 select-none whitespace-normal break-words uppercase text-[#40536D] dark:text-[#AAB6D0]"
             />
           </div>
 
@@ -426,7 +428,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile Right Controls: Compact Pill Theme Toggle & Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 md:hidden ml-auto shrink-0 flex-nowrap">
+          <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-1 sm:gap-3 md:hidden">
             {/* Center-Right: Compact Pill Theme Toggle */}
             <ThemeToggle variant="navbar" />
 
