@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   ShieldCheck,
   Clock,
+  Factory,
   Layers,
   Server,
   Zap,
@@ -60,9 +61,9 @@ const FEATURES = [
     sub: 'From evaluation to production.',
   },
   {
-    icon: Clock,
-    title: 'Long-Term Support',
-    sub: 'Stable supply and product lifecycle support.',
+    icon: Factory,
+    title: 'Manufacturing Excellence',
+    sub: 'Quality-focused manufacturing of embedded hardware platforms.',
   },
 ];
 

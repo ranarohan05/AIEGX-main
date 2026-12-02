@@ -108,7 +108,7 @@ export default function SOM3DViewer({
         <Suspense
           fallback={
             <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#52627C] dark:text-[#AAB6D0]">
-              Loading 3D SOM...
+              Loading 3D Model...
             </div>
           }
         >

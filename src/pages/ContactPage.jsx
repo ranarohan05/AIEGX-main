@@ -381,7 +381,7 @@ export default function ContactPage() {
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 98765 43210"
                     className={`w-full px-4 py-3 rounded-xl text-sm bg-[#F9FBFE] dark:bg-[#0D1733] border text-[#101B32] dark:text-white placeholder-[#8A9EB8] dark:placeholder-[#64748B] transition-colors focus:outline-none ${
                       errors.phoneNumber && touched.phoneNumber
                         ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:focus:ring-red-900/30'
@@ -413,7 +413,7 @@ export default function ContactPage() {
                   value={formData.country}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="e.g. United States, Germany, India"
+                  placeholder="e.g. India"
                   className={`w-full px-4 py-3 rounded-xl text-sm bg-[#F9FBFE] dark:bg-[#0D1733] border text-[#101B32] dark:text-white placeholder-[#8A9EB8] dark:placeholder-[#64748B] transition-colors focus:outline-none ${
                     errors.country && touched.country
                       ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:focus:ring-red-900/30'

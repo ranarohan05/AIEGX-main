@@ -1,5 +1,7 @@
 import React from 'react';
 
+const BRAND_TAGLINE_CLASS_NAME = 'text-[8px] min-[380px]:text-[9px] sm:text-[10px] md:text-[11px] lg:text-xs font-mono font-extrabold tracking-[0.02em] sm:tracking-[0.04em] leading-tight mt-0.5 select-none whitespace-nowrap uppercase text-[#40536D] dark:text-[#AAB6D0]';
+
 export default function Logo({ 
   className = '', 
   imgClassName = 'w-9 h-9 sm:w-11 sm:h-11 lg:w-[68px] lg:h-[68px]', 
@@ -45,7 +47,7 @@ export default function Logo({
             AIEGX
           </span>
           {showTagline && (
-            <span className={taglineClassName || "text-[10px] sm:text-[13px] font-mono tracking-wider sm:tracking-widest text-[#64748B] dark:text-[#AAB6D0] uppercase font-semibold mt-0.5 sm:mt-1.5 leading-none select-none truncate"}>
+            <span className={taglineClassName || BRAND_TAGLINE_CLASS_NAME}>
               {tagline}
             </span>
           )}
