@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/header/Header';
 import Home from './pages/Home';
-import QualcommBrand from './pages/QualcommBrand';
-import NxpBrand from './pages/NxpBrand';
-import TiBrand from './pages/TiBrand';
-import Type1Product from './pages/Type1Product';
 import RZG2LPlatform from './pages/products/RZG2LPlatform';
 import RZG2LSMARCSoM from './pages/products/RZG2LSMARCSoM';
 import RZG2NPlatform from './pages/products/RZG2NPlatform';
@@ -124,10 +120,6 @@ export default function App() {
     cleanPath === '/products/rz-v2h/complete-sbc' ||
     cleanPath === '/products/rz-v2h/sbc' ||
     cleanPath === '/products/rzv2h/sbc';
-  const isType1Page = cleanPath === '/products/type-1' || cleanPath === '/type-1';
-  const isQualcommPage = cleanPath === '/brands/qualcomm';
-  const isNxpPage = cleanPath === '/brands/nxp' || cleanPath === '/brands/nxp-imx';
-  const isTiPage = cleanPath === '/brands/ti' || cleanPath === '/brands/ti-am6x';
   const isVehicleMobilityPage =
     cleanPath === '/vehicle-mobility' || cleanPath === '/solutions/vehicle-mobility';
   const isVideoSurveillancePage =
@@ -170,11 +162,8 @@ export default function App() {
     if (isRzv2lDevKitPage) return <RZV2LSBC productSlug="dev-kit" />;
     if (isRzv2hPlatformPage) return <RZV2HPlatform />;
     if (isRzv2hSbcPage) return <RZV2HSBC />;
-    if (isType1Page) return <Type1Product />;
-    if (isQualcommPage) return <QualcommBrand />;
-    if (isNxpPage) return <NxpBrand />;
-    if (isTiPage) return <TiBrand />;
-    return <Home />;
+    if (cleanPath === '/') return <Home />;
+    return <NotFoundPage />;
   };
 
   return (
@@ -186,5 +175,29 @@ export default function App() {
       <Footer />
       <ThemeToggle />
     </div>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <section className="min-h-[60vh] flex items-center py-16 sm:py-20 bg-[var(--page-bg)] text-[var(--text-primary)]">
+      <div className="section-container w-full text-center">
+        <p className="text-sm font-mono font-bold tracking-[0.2em] text-[#089EC2] dark:text-[#2DD4F0]">
+          404
+        </p>
+        <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
+          Page Not Found
+        </h1>
+        <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          The page you are looking for does not exist or is no longer available.
+        </p>
+        <a
+          href="/"
+          className="mt-7 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#089EC2] to-[#1672E8] hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#089EC2] dark:focus-visible:ring-[#2DD4F0]"
+        >
+          Return to Home
+        </a>
+      </div>
+    </section>
   );
 }
