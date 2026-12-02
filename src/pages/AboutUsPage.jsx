@@ -9,7 +9,7 @@ import {
   Building2,
   Target,
   MessageSquare,
-  Clock,
+  Factory,
   Terminal,
   CircuitBoard,
   Server,
@@ -94,9 +94,9 @@ export default function AboutUsPage() {
       icon: Award,
     },
     {
-      title: 'Long-Term Product Support',
-      desc: 'Sustained product availability and engineering support across the product lifecycle.',
-      icon: Clock,
+      title: 'Manufacturing Excellence',
+      desc: 'Quality-focused manufacturing of embedded hardware platforms.',
+      icon: Factory,
     },
     {
       title: 'Scalable Computing Solutions',
