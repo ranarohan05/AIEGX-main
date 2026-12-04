@@ -397,6 +397,11 @@ html.light h6 {
   color: #0A1528 !important;
 }
 
+html.light #industries .group:hover h3,
+html.light #engineering-capabilities .group:hover h3 {
+  color: #079BD4 !important;
+}
+
 html.light p {
   color: #4A5D78 !important;
 }

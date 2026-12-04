@@ -90,15 +90,15 @@ export default function Developers() {
     return (
       <div
         key={uniqueKey}
-        className={`relative rounded-xl bg-white dark:bg-[#17264A] border border-[#DBE4F0] dark:border-[#2B4168] p-1 flex flex-col justify-center items-center text-center backdrop-blur-md shadow-xs w-[70px] h-[70px] min-w-[70px] max-w-[70px] shrink-0 aspect-square mr-2.5 cursor-default select-none dark:transition-[border-color,box-shadow] dark:duration-200 dark:hover:border-[#2DD4F0]/55 dark:hover:shadow-[0_0_18px_rgba(45,212,240,0.08)] lg:w-full lg:max-w-none lg:min-w-0 lg:h-full lg:aspect-auto lg:mr-0 lg:py-7 lg:px-4 lg:rounded-2xl ${isExtra ? 'lg:hidden' : ''}`}
+        className={`group relative rounded-xl bg-white dark:bg-[#17264A] border border-[#DBE4F0] dark:border-[#2B4168] p-1 flex flex-col justify-center items-center text-center backdrop-blur-md shadow-xs w-[70px] h-[70px] min-w-[70px] max-w-[70px] shrink-0 aspect-square mr-2.5 cursor-default select-none dark:transition-[border-color,box-shadow] dark:duration-200 dark:hover:border-[#2DD4F0]/55 dark:hover:shadow-[0_0_18px_rgba(45,212,240,0.08)] lg:w-full lg:max-w-none lg:min-w-0 lg:h-full lg:aspect-auto lg:mr-0 lg:py-7 lg:px-4 lg:rounded-2xl ${isExtra ? 'lg:hidden' : ''}`}
       >
         {/* Industry Icon Container: 22px on mobile, 56px (w-14) on desktop */}
         <div className="w-[22px] h-[22px] rounded-md bg-[#EDF2F7] dark:bg-[#1A2C52] text-[#102A43] dark:text-[#42D9F5] border border-[#DBE4F0] dark:border-[#2B4774] flex items-center justify-center mb-1 shrink-0 lg:w-14 lg:h-14 lg:rounded-2xl lg:mb-4">
-          <Icon className="w-3 h-3 lg:w-7 lg:h-7 text-[#102A43] dark:text-[#42D9F5]" />
+          <Icon className="w-3 h-3 lg:w-7 lg:h-7 text-[#102A43] dark:text-[#42D9F5] group-hover:text-[#079BD4] dark:group-hover:text-[#2DD4F0]" />
         </div>
 
         {/* Industry Label: 8.5px with 2-line wrap on mobile, 17px on desktop */}
-        <h3 className="text-[8.5px] font-bold text-[#14213D] dark:text-[#F8FAFC] leading-[1.1] text-center break-words px-0.5 line-clamp-2 whitespace-normal select-none lg:text-base lg:text-[17px] lg:leading-snug lg:px-0 lg:line-clamp-none">
+        <h3 className="text-[8.5px] font-bold text-[#14213D] dark:text-[#F8FAFC] group-hover:text-[#079BD4] dark:group-hover:text-[#2DD4F0] leading-[1.1] text-center break-words px-0.5 line-clamp-2 whitespace-normal select-none lg:text-base lg:text-[17px] lg:leading-snug lg:px-0 lg:line-clamp-none">
           {item.name}
         </h3>
       </div>
