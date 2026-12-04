@@ -242,23 +242,20 @@ export default function ContactPage() {
             {/* Status Messages */}
             {submitStatus && (
               submitStatus.type === 'success' ? (
-                <div
-                  className="mb-8 p-5 rounded-2xl flex items-start gap-3.5 border bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
-                  role="status"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-sm leading-relaxed flex-1">
-                    <p className="font-semibold mb-0.5">{ENQUIRY_CONFIRMATION_TITLE}</p>
-                    <p>{ENQUIRY_CONFIRMATION_MESSAGE}</p>
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-labelledby="contact-enquiry-confirmation-title">
+                  <div className="w-full max-w-lg bg-white dark:bg-[#17264A] border border-[#DBE4F0] dark:border-[#24355A] rounded-3xl p-6 sm:p-8 shadow-2xl relative text-[#14213D] dark:text-[#F8FAFC] max-h-[90vh] overflow-y-auto">
+                    <button type="button" onClick={() => setSubmitStatus(null)} className="absolute top-5 right-5 p-2 text-slate-400 dark:text-white/60 hover:text-slate-800 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close confirmation">
+                      <X className="w-5 h-5" />
+                    </button>
+                    <div className="py-6 text-center space-y-3">
+                      <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E2EEFB] dark:bg-[#1A2C52] border border-[#C5DDF5] dark:border-[#244277] flex items-center justify-center text-[#089EC2] dark:text-[#2DD4F0]">
+                        <CheckCircle2 className="w-8 h-8" />
+                      </div>
+                      <h2 id="contact-enquiry-confirmation-title" className="text-xl font-bold text-[#14213D] dark:text-[#F8FAFC]">{ENQUIRY_CONFIRMATION_TITLE}</h2>
+                      <p className="text-sm text-[#52627C] dark:text-[#AAB6D0] max-w-sm mx-auto leading-relaxed">{ENQUIRY_CONFIRMATION_MESSAGE}</p>
+                      <button type="button" onClick={() => setSubmitStatus(null)} className="mt-2 inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold text-[#0D1733] bg-gradient-to-r from-[#2DD4F0] to-[#3285FF] cursor-pointer">Done</button>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitStatus(null)}
-                    className="-mt-2 -mr-2 p-2 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors cursor-pointer"
-                    aria-label="Close confirmation"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
                 </div>
               ) : (
                 <div className="mb-8 p-5 rounded-2xl flex items-start gap-3.5 border bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300" role="alert">
