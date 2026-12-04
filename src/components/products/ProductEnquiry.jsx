@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { MessageSquare, X, CheckCircle2, Send } from 'lucide-react';
 import SectionHeadingContainer from '../common/SectionHeadingContainer';
+import {
+  copyEnquiryDetails,
+  ENQUIRY_CONFIRMATION_MESSAGE,
+  ENQUIRY_CONFIRMATION_TITLE,
+  openEnquiryEmail,
+  scheduleEnquiryConfirmationDismiss,
+} from '../../utils/openEnquiryEmail';
 
 /**
  * Contact / Enquiry CTA Section matching Aiegx ContactSection design.
@@ -67,16 +74,18 @@ export function ProductEnquiryModal({
   initialType = 'Request Quote',
   productName = 'RZ/G2L SMARC SoM',
   documentName = null,
+  source = 'product',
 }) {
   if (!isOpen) return null;
 
   return (
     <EnquiryModalDialog
-      key={`${initialType}-${productName}-${documentName || 'none'}`}
+      key={`${source}-${initialType}-${productName}-${documentName || 'none'}`}
       onClose={onClose}
       initialType={initialType}
       productName={productName}
       documentName={documentName}
+      source={source}
     />
   );
 }
@@ -86,6 +95,7 @@ function EnquiryModalDialog({
   initialType,
   productName,
   documentName,
+  source,
 }) {
   const defaultMessage = documentName
     ? `Please send the ${documentName} for ${productName}.`
@@ -94,6 +104,10 @@ function EnquiryModalDialog({
       : `I would like pricing and lead-time details for ${productName}.`;
 
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [draftError, setDraftError] = useState(false);
+  const [draftInfo, setDraftInfo] = useState(null);
+  const [copyStatus, setCopyStatus] = useState('');
+  const submitAttemptRef = useRef(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -102,9 +116,50 @@ function EnquiryModalDialog({
     message: defaultMessage,
   });
 
+  useEffect(() => {
+    if (!formSubmitted) return undefined;
+    return scheduleEnquiryConfirmationDismiss(() => {
+      onClose();
+    });
+  }, [formSubmitted, onClose]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    if (submitAttemptRef.current) return;
+    submitAttemptRef.current = true;
+    setCopyStatus('');
+    const mailtoResult = openDraft();
+    setDraftInfo(mailtoResult);
+    setDraftError(!mailtoResult.attempted);
+    if (!mailtoResult.attempted) submitAttemptRef.current = false;
+    if (mailtoResult.attempted) setFormSubmitted(true);
+  };
+
+  const openDraft = () => openEnquiryEmail({
+    source,
+    enquiryType: formData.inquiryType,
+    productName,
+    documentName,
+    details: {
+      name: formData.name,
+      email: formData.email,
+      company: formData.company,
+      message: formData.message,
+    },
+  });
+
+  const handleRetry = () => {
+    setCopyStatus('');
+    const mailtoResult = openDraft();
+    setDraftInfo(mailtoResult);
+    setDraftError(!mailtoResult.attempted);
+    if (mailtoResult.attempted) submitAttemptRef.current = true;
+    if (mailtoResult.attempted) setFormSubmitted(true);
+  };
+
+  const handleCopyDraft = async () => {
+    const copied = await copyEnquiryDetails(draftInfo?.body || '');
+    setCopyStatus(copied ? 'Enquiry details copied.' : 'Could not copy automatically. Select and copy the details below.');
   };
 
   return (
@@ -142,6 +197,23 @@ function EnquiryModalDialog({
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
+              {draftError && (
+                <div className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-3 text-xs text-red-800 dark:text-red-300" role="alert">
+                  <p>Your email application could not be opened. Your details are still in the form; use the fallback below or retry.</p>
+                  {draftInfo && (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer font-semibold">Fallback: copy enquiry details</summary>
+                      <p className="mt-2">Email these details to {draftInfo.recipient}.</p>
+                      <button type="button" onClick={handleCopyDraft} className="mt-2 font-semibold underline cursor-pointer">Copy enquiry details</button>
+                      {copyStatus && <p className="mt-1" role="status" aria-live="polite">{copyStatus}</p>}
+                      <pre className="mt-2 whitespace-pre-wrap break-words font-sans">{draftInfo.body}</pre>
+                    </details>
+                  )}
+                  <button type="button" onClick={handleRetry} className="mt-2 font-semibold underline cursor-pointer">
+                    Retry email application
+                  </button>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-white/80 mb-1">
@@ -228,13 +300,11 @@ function EnquiryModalDialog({
             <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E2EEFB] dark:bg-[#1A2C52] border border-[#C5DDF5] dark:border-[#244277] flex items-center justify-center text-[#089EC2] dark:text-[#2DD4F0]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold text-[#14213D] dark:text-[#F8FAFC]">
-              Enquiry Received
+            <h3 id="product-enquiry-title" className="text-xl font-bold text-[#14213D] dark:text-[#F8FAFC]">
+              {ENQUIRY_CONFIRMATION_TITLE}
             </h3>
             <p className="text-sm text-[#52627C] dark:text-[#AAB6D0] max-w-sm mx-auto leading-relaxed">
-              Thank you, {formData.name || 'partner'}. Our engineering team has received your{' '}
-              <span className="font-semibold text-[#14213D] dark:text-white">{formData.inquiryType.toLowerCase()}</span>{' '}
-              for <span className="font-semibold text-[#089EC2] dark:text-[#2DD4F0]">{productName}</span> and will reach out shortly.
+              {ENQUIRY_CONFIRMATION_MESSAGE}
             </p>
             <button
               type="button"

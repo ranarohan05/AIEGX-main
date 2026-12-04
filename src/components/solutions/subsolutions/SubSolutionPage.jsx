@@ -317,6 +317,7 @@ export default function SubSolutionPage({ slug, data: propData }) {
           onClose={() => setEnquiryModalOpen(false)}
           productName={`AIEGX Solution: ${data.title}`}
           type="Request Architecture Review"
+          source="solution"
         />
       )}
 

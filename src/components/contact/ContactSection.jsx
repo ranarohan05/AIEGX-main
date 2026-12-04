@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import SectionHeadingContainer from '../common/SectionHeadingContainer';
 import { 
   ArrowRight, 
@@ -7,6 +7,13 @@ import {
   CheckCircle2,
   Send 
 } from 'lucide-react';
+import {
+  copyEnquiryDetails,
+  ENQUIRY_CONFIRMATION_MESSAGE,
+  ENQUIRY_CONFIRMATION_TITLE,
+  openEnquiryEmail,
+  scheduleEnquiryConfirmationDismiss,
+} from '../../utils/openEnquiryEmail';
 
 /**
  * ContactSection Component
@@ -18,6 +25,10 @@ import {
 export default function ContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [draftError, setDraftError] = useState(false);
+  const [draftInfo, setDraftInfo] = useState(null);
+  const [copyStatus, setCopyStatus] = useState('');
+  const submitAttemptRef = useRef(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -25,21 +36,61 @@ export default function ContactSection() {
     message: ''
   });
 
+  useEffect(() => {
+    if (!formSubmitted) return undefined;
+    return scheduleEnquiryConfirmationDismiss(() => {
+      handleClose();
+    });
+  }, [formSubmitted]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    if (submitAttemptRef.current) return;
+    submitAttemptRef.current = true;
+    setCopyStatus('');
+    const mailtoResult = openEnquiryEmail({
+      source: 'homepage',
+      enquiryType: 'General Enquiry',
+      details: formData,
+    });
+    setDraftInfo(mailtoResult);
+    setDraftError(!mailtoResult.attempted);
+    if (!mailtoResult.attempted) submitAttemptRef.current = false;
+    if (mailtoResult.attempted) setFormSubmitted(true);
+  };
+
+  const handleRetry = () => {
+    setCopyStatus('');
+    const mailtoResult = openEnquiryEmail({
+      source: 'homepage',
+      enquiryType: 'General Enquiry',
+      details: formData,
+    });
+    setDraftInfo(mailtoResult);
+    setDraftError(!mailtoResult.attempted);
+    if (mailtoResult.attempted) submitAttemptRef.current = true;
+    if (mailtoResult.attempted) setFormSubmitted(true);
+  };
+
+  const handleCopyDraft = async () => {
+    const copied = await copyEnquiryDetails(draftInfo?.body || '');
+    setCopyStatus(copied ? 'Enquiry details copied.' : 'Could not copy automatically. Select and copy the details below.');
   };
 
   const handleClose = () => {
     setIsModalOpen(false);
+    setFormSubmitted(false);
     setTimeout(() => {
-      setFormSubmitted(false);
+      setDraftError(false);
+      setDraftInfo(null);
+      setCopyStatus('');
       setFormData({
         name: '',
         email: '',
         projectType: 'Hardware Design (SoM / SBC / Carrier)',
         message: ''
       });
+      submitAttemptRef.current = false;
     }, 300);
   };
 
@@ -112,6 +163,23 @@ export default function ContactSection() {
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {draftError && (
+                    <div className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-3 text-xs text-red-800 dark:text-red-300" role="alert">
+                      <p>Your email application could not be opened. Your details are still in the form; use the fallback below or retry.</p>
+                      {draftInfo && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer font-semibold">Fallback: copy enquiry details</summary>
+                          <p className="mt-2">Email these details to {draftInfo.recipient}.</p>
+                          <button type="button" onClick={handleCopyDraft} className="mt-2 font-semibold underline cursor-pointer">Copy enquiry details</button>
+                          {copyStatus && <p className="mt-1" role="status" aria-live="polite">{copyStatus}</p>}
+                          <pre className="mt-2 whitespace-pre-wrap break-words font-sans">{draftInfo.body}</pre>
+                        </details>
+                      )}
+                      <button type="button" onClick={handleRetry} className="mt-2 font-semibold underline cursor-pointer">
+                        Retry email application
+                      </button>
+                    </div>
+                  )}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-white/80 mb-1">
                       Full Name
@@ -185,14 +253,14 @@ export default function ContactSection() {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold tracking-tight mb-2">
-                  Inquiry Received
+                  {ENQUIRY_CONFIRMATION_TITLE}
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-white/70 max-w-sm mx-auto mb-6">
-                  Thank you for reaching out. An Aiegx engineering specialist has received your requirements and will follow up with you directly.
+                <p className="text-xs text-slate-600 dark:text-white/70 max-w-sm mx-auto">
+                  {ENQUIRY_CONFIRMATION_MESSAGE}
                 </p>
                 <button
                   onClick={handleClose}
-                  className="px-6 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-[#101936] dark:hover:bg-[#101936]/80 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
+                  className="mt-6 px-6 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-[#101936] dark:hover:bg-[#101936]/80 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
                 >
                   Close
                 </button>

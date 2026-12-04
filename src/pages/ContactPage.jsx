@@ -1,5 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ProductBreadcrumb from '../components/products/ProductBreadcrumb';
+import {
+  copyEnquiryDetails,
+  ENQUIRY_CONFIRMATION_MESSAGE,
+  ENQUIRY_CONFIRMATION_TITLE,
+  openEnquiryEmail,
+  scheduleEnquiryConfirmationDismiss,
+} from '../utils/openEnquiryEmail';
 import {
   Mail,
   Phone,
@@ -8,6 +15,7 @@ import {
   Send,
   AlertCircle,
   CheckCircle2,
+  X,
   Sparkles,
   ArrowDown
 } from 'lucide-react';
@@ -29,8 +37,15 @@ export default function ContactPage() {
 
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // { type: 'success' | 'error', message: string }
+  const [copyStatus, setCopyStatus] = useState('');
+  const lastSubmissionRef = useRef('');
+  const successVisible = submitStatus?.type === 'success';
+
+  useEffect(() => {
+    if (!successVisible) return undefined;
+    return scheduleEnquiryConfirmationDismiss(() => setSubmitStatus(null));
+  }, [successVisible]);
 
   const breadcrumbItems = [
     { label: 'Home', path: '/' },
@@ -114,9 +129,10 @@ export default function ContactPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitStatus(null);
+    setCopyStatus('');
 
     const isValid = validateAll();
     if (!isValid) {
@@ -127,50 +143,31 @@ export default function ContactPage() {
       return;
     }
 
-    setIsSubmitting(true);
+    const submissionKey = JSON.stringify(formData);
+    if (lastSubmissionRef.current === submissionKey) return;
 
-    try {
-      // Backend integration endpoint
-      const endpoint = import.meta.env.VITE_CONTACT_API_URL || '/api/contact';
+    const mailtoResult = openEnquiryEmail({
+      source: 'contact',
+      enquiryType: 'General Enquiry',
+      details: formData,
+    });
 
-      const payload = new FormData();
-      Object.keys(formData).forEach((key) => {
-        payload.append(key, formData[key]);
-      });
+    setSubmitStatus({
+      type: mailtoResult.attempted ? 'success' : 'error',
+      message: mailtoResult.attempted
+        ? ENQUIRY_CONFIRMATION_MESSAGE
+        : 'Your email application could not be opened. Your details are still in the form; use the fallback below to copy them.',
+      recipient: mailtoResult.recipient,
+      body: mailtoResult.body,
+      mailtoUrl: mailtoResult.mailtoUrl,
+    });
+    setCopyStatus('');
+    if (mailtoResult.attempted) lastSubmissionRef.current = submissionKey;
+  };
 
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        body: payload
-      });
-
-      if (response.ok) {
-        setSubmitStatus({
-          type: 'success',
-          message: 'Thank you! Your inquiry has been submitted successfully. Our engineering team will review your requirements and respond shortly.'
-        });
-        setFormData({
-          fullName: '',
-          companyName: '',
-          businessEmail: '',
-          phoneNumber: '',
-          country: '',
-          projectDescription: ''
-        });
-        setTouched({});
-        setErrors({});
-      } else {
-        const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.message || `Submission failed with server status ${response.status}.`);
-      }
-    } catch (err) {
-      setSubmitStatus({
-        type: 'error',
-        message:
-          'Unable to submit inquiry automatically: The backend inquiry endpoint is not yet connected or is currently unavailable. Please reach out directly to our team at contact@aiegx.com with your project requirements.'
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleCopyEnquiry = async () => {
+    const copied = await copyEnquiryDetails(submitStatus?.body || '');
+    setCopyStatus(copied ? 'Enquiry details copied.' : 'Could not copy automatically. Select and copy the details below.');
   };
 
   const scrollToInquiryForm = () => {
@@ -244,26 +241,41 @@ export default function ContactPage() {
             
             {/* Status Messages */}
             {submitStatus && (
-              <div
-                className={`mb-8 p-5 rounded-2xl flex items-start gap-3.5 border ${
-                  submitStatus.type === 'success'
-                    ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-                    : 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
-                }`}
-                role="alert"
-              >
-                {submitStatus.type === 'success' ? (
+              submitStatus.type === 'success' ? (
+                <div
+                  className="mb-8 p-5 rounded-2xl flex items-start gap-3.5 border bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
+                  role="status"
+                >
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                ) : (
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
-                )}
-                <div className="text-xs sm:text-sm leading-relaxed">
-                  <p className="font-semibold mb-0.5">
-                    {submitStatus.type === 'success' ? 'Inquiry Sent' : 'Submission Notice'}
-                  </p>
-                  <p>{submitStatus.message}</p>
+                  <div className="text-xs sm:text-sm leading-relaxed flex-1">
+                    <p className="font-semibold mb-0.5">{ENQUIRY_CONFIRMATION_TITLE}</p>
+                    <p>{ENQUIRY_CONFIRMATION_MESSAGE}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitStatus(null)}
+                    className="-mt-2 -mr-2 p-2 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors cursor-pointer"
+                    aria-label="Close confirmation"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
-              </div>
+              ) : (
+                <div className="mb-8 p-5 rounded-2xl flex items-start gap-3.5 border bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300" role="alert">
+                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                  <div className="text-xs sm:text-sm leading-relaxed">
+                    <p className="font-semibold mb-0.5">Submission Notice</p>
+                    <p>{submitStatus.message}</p>
+                    <details className="mt-2">
+                      <summary className="cursor-pointer font-semibold">Fallback: copy enquiry details</summary>
+                      <p className="mt-2">Email these details to {submitStatus.recipient}. <a href={submitStatus.mailtoUrl} className="underline">Try opening your email application again</a>.</p>
+                      <button type="button" onClick={handleCopyEnquiry} className="mt-2 font-semibold underline cursor-pointer">Copy enquiry details</button>
+                      {copyStatus && <p className="mt-1" role="status" aria-live="polite">{copyStatus}</p>}
+                      <pre className="mt-2 whitespace-pre-wrap break-words font-sans">{submitStatus.body}</pre>
+                    </details>
+                  </div>
+                </div>
+              )
             )}
 
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -462,20 +474,10 @@ export default function ContactPage() {
               <div className="pt-4">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#089EC2] to-[#1672E8] hover:from-[#0aa8cf] hover:to-[#1b7dfa] shadow-lg shadow-[#1672E8]/25 hover:shadow-[#1672E8]/35 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#089EC2] to-[#1672E8] hover:from-[#0aa8cf] hover:to-[#1b7dfa] shadow-lg shadow-[#1672E8]/25 hover:shadow-[#1672E8]/35 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Submitting Inquiry...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Submit Inquiry</span>
-                      <Send className="w-4 h-4" />
-                    </>
-                  )}
+                  <span>Submit Inquiry</span>
+                  <Send className="w-4 h-4" />
                 </button>
               </div>
 

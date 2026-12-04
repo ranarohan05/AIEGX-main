@@ -202,6 +202,7 @@ export default function SolutionCategoryTemplate({ data }) {
           onClose={() => setEnquiryModalOpen(false)}
           productName={`AIEGX Solution: ${enquiryContext || data.title}`}
           type="Request Solution Architecture"
+          source="solution"
         />
       )}
 

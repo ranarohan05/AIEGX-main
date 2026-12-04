@@ -532,6 +532,7 @@ export default function AboutUsPage() {
           onClose={() => setEnquiryModalOpen(false)}
           productName={`AIEGX Embedded Engineering (${enquiryContext})`}
           type="Request Embedded Architecture Consultation"
+          source="solution"
         />
       )}
 
