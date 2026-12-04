@@ -126,7 +126,7 @@ export default function AboutUsMegaMenu({ isOpen, onClose, onMouseEnter, onMouse
                     className="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFD] dark:bg-[#142347]/50 hover:bg-[#F0F7FF] dark:hover:bg-[#1E3360] border border-slate-200/80 dark:border-white/10 hover:border-[#C5DDF5] dark:hover:border-[#244277] shadow-xs hover:shadow-sm transition-all duration-150 cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#EBF6FC] dark:bg-[#17264D] text-[#079BD4] dark:text-[#2DD4F0] border border-[#D0E7F7] dark:border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#079BD4] group-hover:text-white dark:group-hover:bg-[#2DD4F0] dark:group-hover:text-[#0D1733] transition-all duration-150">
+                      <div className="w-8 h-8 rounded-lg bg-[#EBF6FC] dark:bg-[#17264D] text-slate-500 dark:text-slate-400 border border-[#D0E7F7] dark:border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#079BD4] group-hover:text-[#079BD4] dark:group-hover:bg-[#2DD4F0] dark:group-hover:text-[#2DD4F0] transition-all duration-150">
                         <Icon className="w-4 h-4" />
                       </div>
                       <span className="text-sm font-semibold text-[#14213D] dark:text-[#E2E8F0] group-hover:text-[#079BD4] dark:group-hover:text-[#2DD4F0] group-hover:translate-x-0.5 transition-all duration-150">
